@@ -69,14 +69,29 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-800) 65%, var(--red-700) 100%);
+      position: relative;
+      background-color: var(--blue-950);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .login-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(23, 37, 84, 0.80) 0%, rgba(30, 64, 175, 0.72) 65%, rgba(185, 28, 28, 0.72) 100%);
+      z-index: 1;
     }
     .login-card {
-      background: var(--white);
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       width: 100%;
       max-width: 410px;
       border-radius: var(--radius-lg);
-      box-shadow: 0 24px 50px rgba(0,0,0,0.35);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.38);
       overflow: hidden;
       border-top: 5px solid var(--red-600);
     }
@@ -158,6 +173,12 @@
       width: 58px; height: 58px; border-radius: 50%; background: var(--white); color: var(--blue-900);
       font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center;
       margin: 0 auto 8px; border: 3px solid var(--red-600); overflow: hidden;
+    }
+    .sidebar-avatar img, .profile-avatar-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .profile-avatar-lg {
+      width: 84px; height: 84px; border-radius: 50%; background: var(--blue-50); color: var(--blue-900);
+      font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      border: 3px solid var(--red-600); overflow: hidden; flex-shrink: 0;
     }
     .sidebar-name { font-size: 13px; font-weight: 800; text-transform: uppercase; }
     .sidebar-meta { font-size: 11px; color: var(--blue-100); margin-top: 2px; }
@@ -461,7 +482,8 @@
     const IS_PREVIEW = false; // Ubah menjadi true untuk menguji UI tanpa server GAS
     const GAS_URL = "https://script.google.com/macros/s/AKfycbx36TnugukcJWd-Csfxq73wTSytViQi6IL4sTSc6nj4SPBTPivvCGDnFxQZSWLT5jWS/exec";
     const SESSION_STORAGE_KEY = "LMS_STIT_GLORA_SESSION_V1";
-    const CAMPUS_LOGO_URL = "";
+    const CAMPUS_LOGO_URL = "https://lh3.googleusercontent.com/d/1EhnqsaG7sXlevdcR4JS0ACxlI-lcpOVg"; // Ganti dengan "./logo.png" atau link Google Drive logo kampus
+    const LOGIN_BG_URL = "https://lh3.googleusercontent.com/d/1aOfjh5Ufwil3RcjeEv5q_NXVpf0Sq6lC"; // Ganti dengan "./bg-kampus.jpg" atau link Google Drive foto background
 
     function applyPreviewMode() {
       document.querySelectorAll("[data-preview-only]").forEach(function(el) {
@@ -663,19 +685,31 @@
       }
     }
 
-    function restoreSessionOnReload() {
-      const saved = localStorage.getItem(SESSION_STORAGE_KEY);
-      if (!saved) return;
-      try {
-        const parsedUser = JSON.parse(saved);
-        if (parsedUser && parsedUser.id && parsedUser.role) {
-          appState.user = parsedUser;
-          enterAppShell();
-          syncDatabase(true);
-        }
-      } catch (e) {
-        localStorage.removeItem(SESSION_STORAGE_KEY);
+    function getDirectDriveImageUrl(url) {
+      if (!url) return "";
+      const m = String(url).match(/\/d\/([a-zA-Z0-9_-]+)/) || String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w400` : url;
+    }
+
+    function renderAvatarInner(userObj) {
+      const photo = getDirectDriveImageUrl(userObj && userObj.foto_profil);
+      if (photo) {
+        const initial = esc((userObj.nama || "U").charAt(0).toUpperCase());
+        return `<img src="${esc(photo)}" alt="Foto" onerror="this.parentElement.textContent='${initial}'" />`;
       }
+      return esc(((userObj && userObj.nama) || "U").charAt(0).toUpperCase());
+    }
+
+    function getCampusLogoHtml(sizePx = 36) {
+      if (CAMPUS_LOGO_URL) {
+        return `<img src="${esc(CAMPUS_LOGO_URL)}" alt="Logo STIT Global Nusantara" style="width:100%;height:100%;object-fit:contain;padding:4px;background:#FFFFFF;" onerror="this.style.display='none'" />`;
+      }
+      return `
+        <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+        </svg>
+      `;
     }
 
     function enterAppShell() {
@@ -683,7 +717,7 @@
       document.getElementById("loginScreen").style.display = "none";
       document.getElementById("appShell").classList.add("active");
       document.getElementById("roleBadgeTop").textContent = u.role.toUpperCase();
-      document.getElementById("sidebarAvatar").textContent = (u.nama || "U").charAt(0).toUpperCase();
+      document.getElementById("sidebarAvatar").innerHTML = getCampusLogoHtml(28);
       document.getElementById("sidebarName").textContent = u.nama;
       document.getElementById("sidebarMeta").textContent = (u.nidn_nim ? u.nidn_nim + " • " : "") + (u.prodi || "STIT Global Nusantara");
       document.getElementById("heroUserName").textContent = u.nama;
@@ -700,6 +734,21 @@
       document.getElementById("loginScreen").style.display = "flex";
       document.getElementById("loginPassword").value = "";
       showToast("Anda telah keluar dari sistem.");
+    }
+
+    function restoreSessionOnReload() {
+      try {
+        const saved = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (!saved) return;
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.id && parsed.role) {
+          appState.user = parsed;
+          enterAppShell();
+          syncDatabase(true);
+        }
+      } catch (e) {
+        localStorage.removeItem(SESSION_STORAGE_KEY);
+      }
     }
 
     // =========================================================================
@@ -2415,7 +2464,95 @@
 
     function renderProfilView(c) {
       const u = appState.user;
-      c.innerHTML = `<div style="margin-top:-32px;"><div class="panel-card"><div class="section-header"><h2 class="section-title">Profil &amp; Identitas Diri</h2></div><div class="grid-2" style="margin-bottom:18px;"><div><small>Nama Lengkap</small><br><strong>${esc(u.nama)}</strong></div><div><small>NIDN / NIM</small><br><strong>${esc(u.nidn_nim || "-")}</strong></div><div><small>Username</small><br><strong>${esc(u.username)}</strong></div><div><small>Program Studi / Role</small><br><strong>${esc(u.prodi || "-")} (${esc(u.role)})</strong></div></div><hr style="border:none;border-top:1px solid var(--slate-200);margin:16px 0;" /><h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">&#128274; Ubah Password</h3><form onsubmit="submitSelfChangePassword(event)" style="max-width:420px;"><div class="form-group"><label class="form-label">Password Baru *</label><input type="password" id="selfNewPw" class="form-control" minlength="6" required /></div><button type="submit" class="btn btn-primary">SIMPAN PASSWORD BARU</button></form></div></div>`;
+      c.innerHTML = `
+        <div style="margin-top:-32px;">
+          <div class="panel-card">
+            <div class="section-header"><h2 class="section-title">Profil &amp; Identitas Diri</h2></div>
+            <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:20px;padding:14px;background:var(--slate-100);border-radius:12px;border:1px solid var(--slate-200);">
+              <div id="profilPageAvatar" class="profile-avatar-lg">${renderAvatarInner(u)}</div>
+              <div style="flex:1;min-width:220px;">
+                <div style="font-size:16px;font-weight:800;color:var(--blue-900);">${esc(u.nama)}</div>
+                <div style="font-size:12.5px;color:var(--slate-600);margin-bottom:10px;">${esc(u.nidn_nim || "-")} &bull; ${esc(u.role)}</div>
+                <form onsubmit="submitUploadFotoProfil(event)" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <input type="file" id="inputFotoProfil" class="form-control" accept="image/*" style="max-width:260px;padding:6px 10px;font-size:12px;" required />
+                  <button type="submit" id="btnUploadFotoProfil" class="btn btn-emerald btn-sm">&#128247; Unggah Foto Profil</button>
+                </form>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-bottom:18px;">
+              <div><small>Nama Lengkap</small><br><strong>${esc(u.nama)}</strong></div>
+              <div><small>NIDN / NIM</small><br><strong>${esc(u.nidn_nim || "-")}</strong></div>
+              <div><small>Username</small><br><strong>${esc(u.username)}</strong></div>
+              <div><small>Program Studi / Role</small><br><strong>${esc(u.prodi || "-")} (${esc(u.role)})</strong></div>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--slate-200);margin:16px 0;" />
+            <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">&#128274; Ubah Password</h3>
+            <form onsubmit="submitSelfChangePassword(event)" style="max-width:420px;">
+              <div class="form-group"><label class="form-label">Password Baru *</label><input type="password" id="selfNewPw" class="form-control" minlength="6" required /></div>
+              <button type="submit" class="btn btn-primary">SIMPAN PASSWORD BARU</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function compressImageToDataUrl(file, maxWidth = 320) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.82));
+          };
+          img.onerror = function() { resolve(ev.target.result); };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitUploadFotoProfil(e) {
+      e.preventDefault();
+      const fInput = document.getElementById("inputFotoProfil");
+      if (!fInput || !fInput.files || !fInput.files[0]) return;
+      const btn = document.getElementById("btnUploadFotoProfil");
+      btn.disabled = true; btn.textContent = "Mengunggah...";
+
+      try {
+        const compressedDataUrl = await compressImageToDataUrl(fInput.files[0], 320);
+        const fileName = "profil_" + appState.user.id + "_" + Date.now() + ".jpg";
+        const upRes = await apiCall({
+          action: "uploadFile",
+          base64Data: compressedDataUrl,
+          fileName: fileName,
+          mimeType: "image/jpeg"
+        });
+        if (upRes.status === "success" && upRes.file_url) {
+          const updatedUser = Object.assign({}, appState.user, { foto_profil: upRes.file_url });
+          const saveRes = await apiCall({ action: "saveRecord", sheet: "Users", record: updatedUser });
+          if (saveRes.status === "success") {
+            appState.user = updatedUser;
+            localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(updatedUser));
+            document.getElementById("sidebarAvatar").innerHTML = renderAvatarInner(updatedUser);
+            const lgAv = document.getElementById("profilPageAvatar");
+            if (lgAv) lgAv.innerHTML = renderAvatarInner(updatedUser);
+            showToast("Foto profil berhasil diperbarui!");
+            await syncDatabase(true);
+          } else {
+            showToast(saveRes.message || "Gagal menyimpan profil.");
+          }
+        } else {
+          showToast(upRes.message || "Gagal mengunggah foto ke Google Drive.");
+        }
+      } finally {
+        btn.disabled = false; btn.textContent = "Unggah Foto Profil";
+      }
     }
 
     async function submitSelfChangePassword(e) {
@@ -2460,7 +2597,10 @@
 
     document.addEventListener("DOMContentLoaded", function() {
       applyPreviewMode();
-      if (CAMPUS_LOGO_URL) document.getElementById("loginLogoWrap").innerHTML = `<img src="${esc(CAMPUS_LOGO_URL)}" alt="Logo" />`;
+      document.getElementById("loginLogoWrap").innerHTML = getCampusLogoHtml(38);
+      if (LOGIN_BG_URL) {
+        document.getElementById("loginScreen").style.backgroundImage = `url('${LOGIN_BG_URL}')`;
+      }
       restoreSessionOnReload();
     });
   </script>
