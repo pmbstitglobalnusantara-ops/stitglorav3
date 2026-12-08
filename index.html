@@ -2467,17 +2467,8 @@
       c.innerHTML = `
         <div style="margin-top:-32px;">
           <div class="panel-card">
-            <div class="section-header"><h2 class="section-title">Profil &amp; Identitas Diri</h2></div>
-            <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:20px;padding:14px;background:var(--slate-100);border-radius:12px;border:1px solid var(--slate-200);">
-              <div id="profilPageAvatar" class="profile-avatar-lg">${renderAvatarInner(u)}</div>
-              <div style="flex:1;min-width:220px;">
-                <div style="font-size:16px;font-weight:800;color:var(--blue-900);">${esc(u.nama)}</div>
-                <div style="font-size:12.5px;color:var(--slate-600);margin-bottom:10px;">${esc(u.nidn_nim || "-")} &bull; ${esc(u.role)}</div>
-                <form onsubmit="submitUploadFotoProfil(event)" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <input type="file" id="inputFotoProfil" class="form-control" accept="image/*" style="max-width:260px;padding:6px 10px;font-size:12px;" required />
-                  <button type="submit" id="btnUploadFotoProfil" class="btn btn-emerald btn-sm">&#128247; Unggah Foto Profil</button>
-                </form>
-              </div>
+            <div class="section-header">
+              <h2 class="section-title">Profil &amp; Identitas Diri</h2>
             </div>
             <div class="grid-2" style="margin-bottom:18px;">
               <div><small>Nama Lengkap</small><br><strong>${esc(u.nama)}</strong></div>
@@ -2488,7 +2479,10 @@
             <hr style="border:none;border-top:1px solid var(--slate-200);margin:16px 0;" />
             <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">&#128274; Ubah Password</h3>
             <form onsubmit="submitSelfChangePassword(event)" style="max-width:420px;">
-              <div class="form-group"><label class="form-label">Password Baru *</label><input type="password" id="selfNewPw" class="form-control" minlength="6" required /></div>
+              <div class="form-group">
+                <label class="form-label">Password Baru *</label>
+                <input type="password" id="selfNewPw" class="form-control" minlength="6" required />
+              </div>
               <button type="submit" class="btn btn-primary">SIMPAN PASSWORD BARU</button>
             </form>
           </div>
