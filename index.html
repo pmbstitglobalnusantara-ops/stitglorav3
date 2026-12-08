@@ -480,16 +480,11 @@
     // KONFIGURASI APLIKASI (STIT GLOBAL NUSANTARA)
     // =========================================================================
     const IS_PREVIEW = false; // Ubah menjadi true untuk menguji UI tanpa server GAS
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbx36TnugukcJWd-Csfxq73wTSytViQi6IL4sTSc6nj4SPBTPivvCGDnFxQZSWLT5jWS/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbx36TnugukcJWd-Csfxq73wTSytViQi6IL4sTSc6nj4SPBTPivvCGDnFxQZSWLT5jWS/exec";
     const SESSION_STORAGE_KEY = "LMS_STIT_GLORA_SESSION_V1";
-    const CAMPUS_LOGO_URL = "https://lh3.googleusercontent.com/d/1EhnqsaG7sXlevdcR4JS0ACxlI-lcpOVg"; // Ganti dengan "./logo.png" atau link Google Drive logo kampus
-    const LOGIN_BG_URL = "https://lh3.googleusercontent.com/d/1aOfjh5Ufwil3RcjeEv5q_NXVpf0Sq6lC"; // Ganti dengan "./bg-kampus.jpg" atau link Google Drive foto background
-
-    function applyPreviewMode() {
-      document.querySelectorAll("[data-preview-only]").forEach(function(el) {
-        if (IS_PREVIEW) { el.hidden = false; } else { el.remove(); }
-      });
-    }
+    const DB_CACHE_STORAGE_KEY = "LMS_STIT_GLORA_DB_CACHE_V1";
+    const CAMPUS_LOGO_URL = "https://lh3.googleusercontent.com/d/1EhnqsaG7sXlevdcR4JS0ACxlI-lcpOVg";
+    const LOGIN_BG_URL = "https://lh3.googleusercontent.com/d/1aOfjh5Ufwil3RcjeEv5q_NXVpf0Sq6lC";
 
     const appState = {
       user: null,
@@ -512,63 +507,49 @@
       }
     };
 
-    // ===== PREVIEW:START =====
-    const PREVIEW_MOCK_DB = {
-      Users: [
-        { id: "USR-ADMIN01", username: "admin", password: "admin123", nama: "Administrator Kampus", nidn_nim: "000001", email: "admin@stitglobal.ac.id", prodi: "Akademik", role: "Admin", status: "Aktif" },
-        { id: "USR-DSN01", username: "dosen", password: "admin123", nama: "Dadan Rahmat, M.T.", nidn_nim: "0412058801", email: "dadan@stitglobal.ac.id", prodi: "Pendidikan Agama Islam", role: "Dosen", status: "Aktif" },
-        { id: "USR-MHS01", username: "peserta", password: "admin123", nama: "Dindin Herdyansah", nidn_nim: "2631715059", email: "dindin@stitglobal.ac.id", prodi: "Pendidikan Agama Islam", role: "Mahasiswa", status: "Aktif" }
-      ],
-      Pengumuman: [
-        { id: "PNG-01", judul: "Selamat Datang di Portal LMS STIT Global Nusantara", isi: "Gunakan Kode Unik Mata Kuliah dari Dosen Pengampu untuk bergabung ke kelas.", penulis: "Administrator Kampus", tanggal: "2026-12-08" }
-      ],
-      Kelas: [
-        { id: "KLS-01", kode: "GU28560DC", nama_mk: "Metodologi Penelitian Pendidikan", prodi: "Pendidikan Agama Islam", semester: "GANJIL", jenis_perkuliahan: "Blended", deskripsi_pendek: "Panduan penelitian skripsi", deskripsi_panjang: "Membahas rancangan penelitian kualitatif dan kuantitatif.", sampul: "", dosen_id: "USR-DSN01", dosen_nama: "Dadan Rahmat, M.T.", team_teaching: "", status: "Aktif" }
-      ],
-      Enrollment: [
-        { id: "ENR-01", kelas_id: "KLS-01", mhs_id: "USR-MHS01", mhs_nim: "2631715059", mhs_nama: "Dindin Herdyansah", status: "Aktif", joined_at: "2026-12-08" }
-      ],
-      Topik: [
-        { id: "TPK-01", kelas_id: "KLS-01", urutan: "1", judul: "Pertemuan 1 - Orientasi & Kontrak Kuliah", deskripsi: "Pengenalan silabus dan aturan perkuliahan.", dijadwalkan: "Ya", tgl_mulai: "2026-12-08", jam_mulai: "08:00", presensi_aktif: "Ya", presensi_mulai: "2026-12-08 08:00", presensi_selesai: "2026-12-30 23:59", tgl_realisasi: "2026-12-08", status_arsip: "Tidak" }
-      ],
-      Materi: [
-        { id: "MAT-01", topik_id: "TPK-01", kelas_id: "KLS-01", judul: "RPS & Pengantar Metodologi", deskripsi: "Silakan pelajari pengantar materi berikut.", youtube_url: "", file_url: "", file_name: "", pembuat_nama: "Dadan Rahmat, M.T.", created_at: "2026-12-08" }
-      ],
-      Diskusi: [], Presensi: [], AksesTopik: [], Tugas: [], PengumpulanTugas: [],
-      PaketSoal: [], Soal: [], KelasUjian: [], HasilUjian: [], Notifikasi: []
-    };
-
-    function handlePreviewApi(payload) {
-      const act = payload.action;
-      if (act === "login") {
-        const u = PREVIEW_MOCK_DB.Users.find(x =>
-          (x.username.toLowerCase() === String(payload.username).toLowerCase() || x.nidn_nim === payload.username) &&
-          x.password === payload.password
-        );
-        if (!u) return { status: "error", message: "Username/Password preview tidak cocok (gunakan admin123)." };
-        return { status: "success", user: u };
-      }
-      if (act === "getAllData") return { status: "success", data: PREVIEW_MOCK_DB };
-      if (act === "saveRecord") {
-        const list = PREVIEW_MOCK_DB[payload.sheet] || [];
-        const rec = Object.assign({}, payload.record);
-        if (!rec.id) { rec.id = payload.sheet.substring(0, 3).toUpperCase() + "-" + Date.now(); list.push(rec); }
-        else { const i = list.findIndex(x => x.id === rec.id); if (i > -1) list[i] = rec; else list.push(rec); }
-        return { status: "success", record: rec };
-      }
-      if (act === "deleteRecord") {
-        const list = PREVIEW_MOCK_DB[payload.sheet] || [];
-        const i = list.findIndex(x => x.id === payload.id);
-        if (i > -1) list.splice(i, 1);
-        return { status: "success", message: "Data simulasi dihapus." };
-      }
-      return { status: "success" };
+    function saveLocalDbCache() {
+      try {
+        localStorage.setItem(DB_CACHE_STORAGE_KEY, JSON.stringify(appState.db));
+      } catch (e) {}
     }
-    // ===== PREVIEW:END =====
 
-    // =========================================================================
-    // TRANSPORT ANTI-CORS (GET + JSONP FALLBACK + POST FILE)
-    // =========================================================================
+    function loadLocalDbCache() {
+      try {
+        const raw = localStorage.getItem(DB_CACHE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState.db = Object.assign({}, appState.db, parsed);
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function applyOptimisticMutation(payload) {
+      if (payload.action === "saveRecord" && payload.sheet && payload.record) {
+        const list = appState.db[payload.sheet] || [];
+        const rec = Object.assign({}, payload.record);
+        if (!rec.id) {
+          rec.id = payload.sheet.substring(0, 3).toUpperCase() + "-TMP" + Date.now();
+        }
+        const idx = list.findIndex(x => x.id === rec.id);
+        if (idx >= 0) list[idx] = Object.assign({}, list[idx], rec);
+        else list.push(rec);
+        appState.db[payload.sheet] = list;
+        saveLocalDbCache();
+        updateNotifBadge();
+        renderSidebar();
+        renderCurrentView();
+        return rec;
+      }
+      if (payload.action === "deleteRecord" && payload.sheet && payload.id) {
+        appState.db[payload.sheet] = (appState.db[payload.sheet] || []).filter(x => x.id !== payload.id);
+        saveLocalDbCache();
+        renderCurrentView();
+      }
+      return null;
+    }
+
     function jsonpRequest(url) {
       return new Promise((resolve, reject) => {
         const cbName = "gasCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
@@ -591,14 +572,14 @@
     }
 
     async function apiCall(payload) {
-      if (IS_PREVIEW) {
-        return handlePreviewApi(payload);
+      if (!GAS_URL || GAS_URL.indexOf("TEMPEL_URL") !== -1) {
+        return { status: "error", message: "URL Google Apps Script belum diisi pada konfigurasi GAS_URL di index.html." };
       }
-      if (!GAS_URL || GAS_URL.indexOf("TEMPEL_URL") !== -1 || GAS_URL.indexOf("script.google.com") === -1) {
-        return {
-          status: "error",
-          message: "GAS_URL belum diisi dengan Web App URL Google Apps Script (/exec)."
-        };
+
+      // Optimistic UI: langsung perbarui tampilan lokal sebelum server selesai merespons
+      let tempRecord = null;
+      if (payload.action === "saveRecord" || payload.action === "deleteRecord") {
+        tempRecord = applyOptimisticMutation(payload);
       }
 
       const isLargePayload = payload.action === "uploadFile" || payload.action === "bulkSaveRecords";
@@ -610,16 +591,19 @@
         });
         try {
           const res = await fetch(url.toString(), { method: "GET", redirect: "follow" });
-          const text = await res.text();
-          return JSON.parse(text);
+          const json = await res.json();
+          if (json.status === "success" && json.record && tempRecord && String(tempRecord.id).includes("-TMP")) {
+            const list = appState.db[payload.sheet] || [];
+            const idx = list.findIndex(x => x.id === tempRecord.id);
+            if (idx >= 0) list[idx] = json.record;
+            saveLocalDbCache();
+          }
+          return json;
         } catch (fetchErr) {
           try {
             return await jsonpRequest(url.toString());
           } catch (jsonpErr) {
-            return {
-              status: "error",
-              message: "Gagal terhubung ke server. Pastikan Web App di-deploy dengan akses 'Anyone' menggunakan akun @gmail.com."
-            };
+            return { status: "error", message: "Gagal terhubung ke server." };
           }
         }
       } else {
@@ -632,7 +616,7 @@
           });
           return await res.json();
         } catch (err) {
-          return { status: "error", message: "Gagal mengirim data ke server: " + err.message };
+          return { status: "error", message: "Gagal mengunggah data: " + err.message };
         }
       }
     }
@@ -641,6 +625,7 @@
       const res = await apiCall({ action: "getAllData" });
       if (res.status === "success" && res.data) {
         appState.db = Object.assign({}, appState.db, res.data);
+        saveLocalDbCache();
         if (appState.user) {
           const freshUser = appState.db.Users.find(u => u.id === appState.user.id);
           if (freshUser) {
@@ -661,9 +646,6 @@
       }
     }
 
-    // =========================================================================
-    // AUTENTIKASI & SESI PERMANEN (ANTI-LOGOUT SAAT RELOAD)
-    // =========================================================================
     async function handleLoginSubmit(e) {
       e.preventDefault();
       const username = document.getElementById("loginUsername").value;
@@ -678,62 +660,29 @@
         appState.user = res.user;
         appState.activeMenu = "beranda";
         localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(res.user));
+        loadLocalDbCache();
         enterAppShell();
-        await syncDatabase();
+        syncDatabase(true);
       } else {
         showToast(res.message || "Gagal masuk. Periksa kembali kredensial Anda.");
       }
     }
 
-    function getDirectDriveImageUrl(url) {
-      if (!url) return "";
-      const m = String(url).match(/\/d\/([a-zA-Z0-9_-]+)/) || String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w400` : url;
-    }
-
-    function renderAvatarInner(userObj) {
-      const photo = getDirectDriveImageUrl(userObj && userObj.foto_profil);
-      if (photo) {
-        const initial = esc((userObj.nama || "U").charAt(0).toUpperCase());
-        return `<img src="${esc(photo)}" alt="Foto" onerror="this.parentElement.textContent='${initial}'" />`;
+    function restoreSessionOnReload() {
+      const saved = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (!saved) return;
+      try {
+        const parsedUser = JSON.parse(saved);
+        if (parsedUser && parsedUser.id && parsedUser.role) {
+          appState.user = parsedUser;
+          // Muat data lokal seketika (0 ms) lalu sinkronkan di latar belakang
+          loadLocalDbCache();
+          enterAppShell();
+          syncDatabase(true);
+        }
+      } catch (e) {
+        localStorage.removeItem(SESSION_STORAGE_KEY);
       }
-      return esc(((userObj && userObj.nama) || "U").charAt(0).toUpperCase());
-    }
-
-    function getCampusLogoHtml(sizePx = 36) {
-      if (CAMPUS_LOGO_URL) {
-        return `<img src="${esc(CAMPUS_LOGO_URL)}" alt="Logo STIT Global Nusantara" style="width:100%;height:100%;object-fit:contain;padding:4px;background:#FFFFFF;" onerror="this.style.display='none'" />`;
-      }
-      return `
-        <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-          <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-        </svg>
-      `;
-    }
-
-    function enterAppShell() {
-      const u = appState.user;
-      document.getElementById("loginScreen").style.display = "none";
-      document.getElementById("appShell").classList.add("active");
-      document.getElementById("roleBadgeTop").textContent = u.role.toUpperCase();
-      document.getElementById("sidebarAvatar").innerHTML = getCampusLogoHtml(28);
-      document.getElementById("sidebarName").textContent = u.nama;
-      document.getElementById("sidebarMeta").textContent = (u.nidn_nim ? u.nidn_nim + " • " : "") + (u.prodi || "STIT Global Nusantara");
-      document.getElementById("heroUserName").textContent = u.nama;
-      renderSidebar();
-      renderCurrentView();
-    }
-
-    function handleLogout() {
-      if (appState.cbtExamTimer) clearInterval(appState.cbtExamTimer);
-      localStorage.removeItem(SESSION_STORAGE_KEY);
-      appState.user = null;
-      appState.selectedKelasId = null;
-      document.getElementById("appShell").classList.remove("active");
-      document.getElementById("loginScreen").style.display = "flex";
-      document.getElementById("loginPassword").value = "";
-      showToast("Anda telah keluar dari sistem.");
     }
 
     function restoreSessionOnReload() {
@@ -987,7 +936,7 @@
         tanggal: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" })
       };
       const res = await apiCall({ action: "saveRecord", sheet: "Pengumuman", record: rec });
-      if (res.status === "success") { closeModal(); showToast("Pengumuman berhasil disimpan."); await syncDatabase(); }
+      if (res.status === "success") { closeModal(); showToast("Data berhasil disimpan."); }
       else showToast(res.message);
     }
 
