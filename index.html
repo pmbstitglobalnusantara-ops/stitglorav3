@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LMS STIT GLOBAL NUSANTARA | Portal Akademik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --blue-950: #172554;
+      --blue-900: #1E3A8A;
+      --blue-800: #1E40AF;
+      --blue-700: #1D4ED8;
+      --blue-600: #2563EB;
+      --blue-100: #DBEAFE;
+      --blue-50:  #EFF6FF;
+      --red-700:  #B91C1C;
+      --red-600:  #DC2626;
+      --red-100:  #FEE2E2;
+      --red-50:   #FEF2F2;
+      --emerald-600: #059669;
+      --emerald-50:  #ECFDF5;
+      --amber-600:   #D97706;
+      --amber-50:    #FFFBEB;
+      --white:    #FFFFFF;
+      --bg-page:  #F1F5F9;
+      --slate-900:#0F172A;
+      --slate-700:#334155;
+      --slate-600:#475569;
+      --slate-500:#64748B;
+      --slate-300:#CBD5E1;
+      --slate-200:#E2E8F0;
+      --slate-100:#F8FAFC;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px rgba(30, 58, 138, 0.12);
+      --sidebar-w: 255px;
+      --topbar-h:  56px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--slate-900);
+      line-height: 1.5;
+    }
+
+    /* PREVIEW:START */
+    .preview-banner {
+      background: #FEF3C7; color: #92400E; padding: 7px 14px; font-size: 12px;
+      font-weight: 700; text-align: center; border-bottom: 1px solid #FDE68A;
+    }
+    .preview-login-box {
+      margin-top: 14px; padding: 11px; background: var(--blue-50);
+      border: 1px dashed var(--blue-600); border-radius: var(--radius-sm);
+      font-size: 11.5px; color: var(--slate-700);
+    }
+    /* PREVIEW:END */
+
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-800) 65%, var(--red-700) 100%);
+    }
+    .login-card {
+      background: var(--white);
+      width: 100%;
+      max-width: 410px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.35);
+      overflow: hidden;
+      border-top: 5px solid var(--red-600);
+    }
+    .login-header { padding: 28px 24px 10px; text-align: center; }
+    .campus-crest {
+      width: 74px; height: 74px; border-radius: 50%; margin: 0 auto 12px;
+      background: var(--blue-50); color: var(--blue-900);
+      border: 3px solid var(--red-600);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .campus-crest img { width: 100%; height: 100%; object-fit: contain; }
+    .login-header h1 { font-size: 18px; font-weight: 800; color: var(--blue-950); }
+    .login-header p { font-size: 12px; color: var(--slate-500); margin-top: 2px; }
+    .login-body { padding: 16px 26px 28px; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--slate-700); margin-bottom: 5px; }
+    .form-control {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 13.5px; color: var(--slate-900); background: var(--white);
+    }
+    .form-control:focus { outline: none; border-color: var(--blue-700); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+    textarea.resizable-vertical { resize: vertical; min-height: 76px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 15px; border-radius: var(--radius-sm); font-family: inherit;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; border: 1px solid transparent; transition: all 0.15s;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 5px 11px; font-size: 11.5px; }
+    .btn-pill { border-radius: 999px; }
+    .btn-primary { background: var(--blue-700); color: var(--white); }
+    .btn-primary:hover { background: var(--blue-800); }
+    .btn-red { background: var(--red-600); color: var(--white); }
+    .btn-red:hover { background: var(--red-700); }
+    .btn-emerald { background: var(--emerald-600); color: var(--white); }
+    .btn-emerald:hover { background: #047857; }
+    .btn-amber { background: var(--amber-600); color: var(--white); }
+    .btn-outline { background: var(--white); border-color: var(--slate-300); color: var(--slate-700); }
+    .btn-outline:hover { border-color: var(--blue-700); color: var(--blue-700); background: var(--blue-50); }
+
+    .app-shell { display: none; min-height: 100vh; flex-direction: column; }
+    .app-shell.active { display: flex; }
+    .topbar {
+      height: var(--topbar-h); background: var(--blue-900); color: var(--white);
+      padding: 0 20px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 1000; border-bottom: 3px solid var(--red-600);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .mobile-menu-btn { display: none; background: transparent; border: none; color: var(--white); cursor: pointer; }
+    .brand-title { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .brand-badge { background: var(--red-600); color: var(--white); font-size: 10px; padding: 2px 9px; border-radius: 999px; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      position: relative; width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--red-600); }
+    .notif-badge {
+      position: absolute; top: -3px; right: -3px; background: var(--red-600); color: var(--white);
+      font-size: 10px; font-weight: 800; min-width: 17px; height: 17px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center; padding: 0 4px; border: 1.5px solid var(--blue-900);
+    }
+
+    .workspace { display: flex; flex: 1; }
+    .sidebar {
+      width: var(--sidebar-w); background: var(--white); border-right: 1px solid var(--slate-200);
+      display: flex; flex-direction: column; flex-shrink: 0; transition: transform 0.25s ease;
+    }
+    .sidebar-profile {
+      background: linear-gradient(155deg, var(--blue-900) 0%, var(--blue-700) 75%, var(--red-700) 100%);
+      color: var(--white); padding: 20px 14px 16px; text-align: center;
+    }
+    .sidebar-avatar {
+      width: 58px; height: 58px; border-radius: 50%; background: var(--white); color: var(--blue-900);
+      font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 8px; border: 3px solid var(--red-600); overflow: hidden;
+    }
+    .sidebar-name { font-size: 13px; font-weight: 800; text-transform: uppercase; }
+    .sidebar-meta { font-size: 11px; color: var(--blue-100); margin-top: 2px; }
+    .sidebar-nav { padding: 12px 10px; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px; padding: 9px 13px; border-radius: var(--radius-sm);
+      color: var(--slate-700); font-size: 13px; font-weight: 600; cursor: pointer;
+      border: none; background: transparent; width: 100%; text-align: left;
+    }
+    .nav-item:hover { background: var(--blue-50); color: var(--blue-900); }
+    .nav-item.active { background: var(--blue-50); color: var(--blue-900); font-weight: 700; border-left: 4px solid var(--red-600); }
+    .nav-sub-group { padding-left: 20px; display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
+    .nav-sub-item {
+      padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      color: var(--slate-600); background: transparent; border: none; text-align: left; cursor: pointer;
+    }
+    .nav-sub-item:hover { background: var(--slate-100); color: var(--blue-900); }
+    .nav-sub-item.active { color: var(--red-600); background: var(--red-50); font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--slate-200); margin: 8px 6px; }
+    .sidebar-footer { padding: 12px 14px; font-size: 11px; color: var(--slate-500); border-top: 1px solid var(--slate-200); text-align: center; }
+
+    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .hero-banner {
+      background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 100%);
+      color: var(--white); padding: 22px 28px 56px;
+    }
+    .hero-sub { font-size: 12.5px; color: var(--blue-100); }
+    .hero-name { font-size: 20px; font-weight: 800; margin-top: 2px; }
+    .content-container { padding: 0 26px 36px; max-width: 1280px; width: 100%; margin: 0 auto; }
+
+    .panel-card {
+      background: var(--white); border-radius: var(--radius-md); border: 1px solid var(--slate-200);
+      padding: 20px; box-shadow: var(--shadow-sm); margin-bottom: 20px;
+    }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+    .section-title { font-size: 15.5px; font-weight: 800; color: var(--slate-900); display: flex; align-items: center; gap: 8px; }
+    .section-title::before { content: ""; width: 4px; height: 18px; background: var(--red-600); border-radius: 4px; display: inline-block; }
+
+    .quick-actions-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      margin-top: -38px; margin-bottom: 20px; position: relative; z-index: 10;
+    }
+    .quick-card {
+      background: var(--white); border-radius: var(--radius-md); padding: 18px 14px;
+      text-align: center; box-shadow: var(--shadow-sm); border: 1px solid var(--slate-200);
+      cursor: pointer; transition: all 0.15s;
+    }
+    .quick-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-bottom: 3px solid var(--red-600); }
+    .quick-icon {
+      width: 44px; height: 44px; border-radius: 12px; margin: 0 auto 10px;
+      display: flex; align-items: center; justify-content: center; background: var(--blue-50); color: var(--blue-700);
+    }
+    .quick-card.accent-red .quick-icon { background: var(--red-50); color: var(--red-600); }
+    .quick-title { font-size: 13px; font-weight: 700; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    .course-card {
+      background: var(--white); border-radius: var(--radius-md); overflow: hidden;
+      border: 1px solid var(--slate-200); box-shadow: var(--shadow-sm); cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .course-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--blue-600); }
+    .course-cover {
+      height: 112px; background: linear-gradient(135deg, var(--blue-950), var(--blue-700));
+      position: relative; display: flex; align-items: flex-end; padding: 12px 14px; color: var(--white);
+    }
+    .course-cover-badge {
+      position: absolute; top: 10px; right: 10px; background: var(--red-600);
+      color: var(--white); font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px;
+    }
+    .course-body { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+
+    .dosen-class-hero {
+      background: var(--white); border-radius: var(--radius-md); border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--red-600); padding: 22px; margin-top: -36px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+    }
+    .krs-giant-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .krs-giant-code { font-size: 34px; font-weight: 800; letter-spacing: 3px; color: var(--slate-900); }
+    .pill-nav-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+    .pill-tab {
+      padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      border: 2px solid transparent; cursor: pointer; text-transform: uppercase; color: var(--white);
+    }
+    .pill-tab.blue { background: var(--blue-700); }
+    .pill-tab.green { background: var(--emerald-600); }
+    .pill-tab.amber { background: var(--amber-600); }
+    .pill-tab.brown { background: #78350F; }
+    .pill-tab.navy { background: var(--blue-950); }
+    .pill-tab.active { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.4); transform: translateY(-1px); }
+
+    .topik-card {
+      background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md);
+      padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow-sm); transition: border-color 0.15s;
+    }
+    .topik-card.drag-enabled { border: 2px dashed var(--blue-600); cursor: grab; }
+    .topik-card.dragging { opacity: 0.45; }
+    .topik-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .materi-sub-card {
+      background: var(--slate-100); border: 1px solid var(--slate-200); border-left: 4px solid var(--blue-600);
+      border-radius: 8px; padding: 12px; margin-top: 10px;
+    }
+
+    .switch-wrap { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .switch-wrap input { width: 18px; height: 18px; accent-color: var(--emerald-600); cursor: pointer; }
+
+    .editor-box { border: 1px solid var(--slate-300); border-radius: var(--radius-sm); background: var(--white); overflow: hidden; }
+    .editor-box.fullscreen {
+      position: fixed; inset: 12px; z-index: 2500; display: flex; flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45); border: 2px solid var(--blue-700);
+    }
+    .editor-toolbar {
+      background: var(--slate-100); border-bottom: 1px solid var(--slate-200); padding: 6px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
+    .editor-toolbar button {
+      background: var(--white); border: 1px solid var(--slate-300); border-radius: 4px;
+      padding: 3px 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .editor-area {
+      width: 100%; min-height: 120px; padding: 12px; border: none; outline: none;
+      font-family: inherit; font-size: 13.5px; overflow-y: auto; flex: 1;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { background: var(--blue-900); color: var(--white); text-align: left; padding: 10px 12px; font-weight: 700; white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--slate-200); color: var(--slate-700); vertical-align: middle; }
+    tr:hover td { background: var(--blue-50); }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-blue { background: var(--blue-50); color: var(--blue-700); border: 1px solid var(--blue-100); }
+    .badge-red  { background: var(--red-50); color: var(--red-600); border: 1px solid var(--red-100); }
+    .badge-green{ background: var(--emerald-50); color: var(--emerald-600); }
+    .badge-amber{ background: var(--amber-50); color: var(--amber-600); }
+
+    .session-split { display: grid; grid-template-columns: 270px 1fr; gap: 18px; align-items: start; }
+    .session-left { background: var(--white); border-radius: var(--radius-md); border: 1px solid var(--slate-200); overflow: hidden; }
+    .session-item {
+      padding: 11px 14px; border-bottom: 1px solid var(--slate-100); font-size: 13px; font-weight: 600;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .session-item:hover { background: var(--blue-50); }
+    .session-item.active { background: var(--blue-50); color: var(--red-600); font-weight: 700; border-left: 4px solid var(--red-600); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1500;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--white); width: 100%; max-width: 650px; border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: 0 20px 45px rgba(0,0,0,0.28); border-top: 4px solid var(--red-600);
+      max-height: 92vh; display: flex; flex-direction: column;
+    }
+    .modal-header {
+      padding: 14px 18px; background: var(--blue-900); color: var(--white);
+      display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 15px;
+    }
+    .modal-body { padding: 18px; overflow-y: auto; }
+    .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      background: var(--blue-900); color: var(--white); padding: 12px 16px; border-radius: var(--radius-sm);
+      border-left: 4px solid var(--red-600); font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md); max-width: 360px;
+    }
+
+    @media (max-width: 960px) {
+      .quick-actions-grid, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .session-split, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .mobile-menu-btn { display: inline-flex; }
+      .sidebar { position: fixed; top: var(--topbar-h); bottom: 0; left: 0; z-index: 950; transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .content-container { padding: 0 14px 28px; }
+      .quick-actions-grid, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .sidebar, .hero-banner, .no-print { display: none !important; }
+      body { background: #FFF; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="previewBanner" class="preview-banner" data-preview-only hidden>
+    MODE PREVIEW AKTIF (Data Simulasi Lokal) — Ubah IS_PREVIEW = false &amp; isi GAS_URL untuk koneksi produksi.
+  </div>
+
+  <!-- 1. HALAMAN LOGIN -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-header">
+        <div id="loginLogoWrap" class="campus-crest">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </div>
+        <h1>LMS STIT GLOBAL NUSANTARA</h1>
+        <p>Portal Pembelajaran Daring &amp; Evaluasi Akademik</p>
+      </div>
+      <div class="login-body">
+        <form onsubmit="handleLoginSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Username / NIM / NIDN</label>
+            <input type="text" id="loginUsername" class="form-control" placeholder="Masukkan username atau NIM/NIDN" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kata Sandi</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan kata sandi" required />
+          </div>
+          <button type="submit" id="loginBtn" class="btn btn-primary btn-block" style="padding:11px;font-size:13.5px;">MASUK KE PORTAL</button>
+        </form>
+
+        <div class="preview-login-box" data-preview-only hidden>
+          <strong>Akun Uji Coba (Mode Preview):</strong><br/>
+          &bull; Admin: <code>admin</code> / <code>admin123</code><br/>
+          &bull; Dosen: <code>dosen</code> / <code>admin123</code><br/>
+          &bull; Mahasiswa: <code>peserta</code> / <code>admin123</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SHELL UTAMA APLIKASI -->
+  <div id="appShell" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="brand-title">
+          <span>LMS STIT GLOBAL NUSANTARA</span>
+          <span id="roleBadgeTop" class="brand-badge">PORTAL</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="icon-btn" onclick="openNotificationsModal()" title="Pemberitahuan">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span id="notifBadgeCount" class="notif-badge">0</span>
+        </button>
+        <button type="button" class="icon-btn" onclick="navigateTo('profil')" title="Profil &amp; Password">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" onclick="handleLogout()" title="Keluar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-profile">
+          <div id="sidebarAvatar" class="sidebar-avatar">S</div>
+          <div id="sidebarName" class="sidebar-name">PENGGUNA</div>
+          <div id="sidebarMeta" class="sidebar-meta">STIT GLOBAL NUSANTARA</div>
+        </div>
+        <nav id="sidebarNav" class="sidebar-nav"></nav>
+        <div class="sidebar-footer">
+          <strong>LMS STIT Global Nusantara</strong><br/>Sistem Pembelajaran Akademik
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <section class="hero-banner">
+          <div class="hero-sub">Selamat datang &#128075; &bull; STIT Global Nusantara</div>
+          <div id="heroUserName" class="hero-name">NAMA PENGGUNA</div>
+        </section>
+        <div id="mainContent" class="content-container"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL DINAMIS -->
+  <div id="appModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span id="modalTitle">Judul</span>
+        <button type="button" onclick="closeModal()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI APLIKASI (STIT GLOBAL NUSANTARA)
+    // =========================================================================
+    const IS_PREVIEW = false; // Ubah menjadi true untuk menguji UI tanpa server GAS
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbx36TnugukcJWd-Csfxq73wTSytViQi6IL4sTSc6nj4SPBTPivvCGDnFxQZSWLT5jWS/exec";
+    const SESSION_STORAGE_KEY = "LMS_STIT_GLORA_SESSION_V1";
+    const CAMPUS_LOGO_URL = "";
+
+    function applyPreviewMode() {
+      document.querySelectorAll("[data-preview-only]").forEach(function(el) {
+        if (IS_PREVIEW) { el.hidden = false; } else { el.remove(); }
+      });
+    }
+
+    const appState = {
+      user: null,
+      activeMenu: "beranda",
+      dosenSubMenu: "utama",
+      cbtSubMenu: "bank_soal",
+      selectedKelasId: null,
+      dosenRoomTab: "matkul",
+      selectedTopikId: null,
+      selectedPaketId: null,
+      selectedUjianId: null,
+      reorderMode: false,
+      draggedTopikId: null,
+      cbtExamTimer: null,
+      db: {
+        Users: [], Pengumuman: [], Kelas: [], Enrollment: [], Topik: [],
+        Materi: [], Diskusi: [], Presensi: [], AksesTopik: [], Tugas: [],
+        PengumpulanTugas: [], PaketSoal: [], Soal: [], KelasUjian: [],
+        HasilUjian: [], Notifikasi: []
+      }
+    };
+
+    // ===== PREVIEW:START =====
+    const PREVIEW_MOCK_DB = {
+      Users: [
+        { id: "USR-ADMIN01", username: "admin", password: "admin123", nama: "Administrator Kampus", nidn_nim: "000001", email: "admin@stitglobal.ac.id", prodi: "Akademik", role: "Admin", status: "Aktif" },
+        { id: "USR-DSN01", username: "dosen", password: "admin123", nama: "Dadan Rahmat, M.T.", nidn_nim: "0412058801", email: "dadan@stitglobal.ac.id", prodi: "Pendidikan Agama Islam", role: "Dosen", status: "Aktif" },
+        { id: "USR-MHS01", username: "peserta", password: "admin123", nama: "Dindin Herdyansah", nidn_nim: "2631715059", email: "dindin@stitglobal.ac.id", prodi: "Pendidikan Agama Islam", role: "Mahasiswa", status: "Aktif" }
+      ],
+      Pengumuman: [
+        { id: "PNG-01", judul: "Selamat Datang di Portal LMS STIT Global Nusantara", isi: "Gunakan Kode Unik Mata Kuliah dari Dosen Pengampu untuk bergabung ke kelas.", penulis: "Administrator Kampus", tanggal: "2026-12-08" }
+      ],
+      Kelas: [
+        { id: "KLS-01", kode: "GU28560DC", nama_mk: "Metodologi Penelitian Pendidikan", prodi: "Pendidikan Agama Islam", semester: "GANJIL", jenis_perkuliahan: "Blended", deskripsi_pendek: "Panduan penelitian skripsi", deskripsi_panjang: "Membahas rancangan penelitian kualitatif dan kuantitatif.", sampul: "", dosen_id: "USR-DSN01", dosen_nama: "Dadan Rahmat, M.T.", team_teaching: "", status: "Aktif" }
+      ],
+      Enrollment: [
+        { id: "ENR-01", kelas_id: "KLS-01", mhs_id: "USR-MHS01", mhs_nim: "2631715059", mhs_nama: "Dindin Herdyansah", status: "Aktif", joined_at: "2026-12-08" }
+      ],
+      Topik: [
+        { id: "TPK-01", kelas_id: "KLS-01", urutan: "1", judul: "Pertemuan 1 - Orientasi & Kontrak Kuliah", deskripsi: "Pengenalan silabus dan aturan perkuliahan.", dijadwalkan: "Ya", tgl_mulai: "2026-12-08", jam_mulai: "08:00", presensi_aktif: "Ya", presensi_mulai: "2026-12-08 08:00", presensi_selesai: "2026-12-30 23:59", tgl_realisasi: "2026-12-08", status_arsip: "Tidak" }
+      ],
+      Materi: [
+        { id: "MAT-01", topik_id: "TPK-01", kelas_id: "KLS-01", judul: "RPS & Pengantar Metodologi", deskripsi: "Silakan pelajari pengantar materi berikut.", youtube_url: "", file_url: "", file_name: "", pembuat_nama: "Dadan Rahmat, M.T.", created_at: "2026-12-08" }
+      ],
+      Diskusi: [], Presensi: [], AksesTopik: [], Tugas: [], PengumpulanTugas: [],
+      PaketSoal: [], Soal: [], KelasUjian: [], HasilUjian: [], Notifikasi: []
+    };
+
+    function handlePreviewApi(payload) {
+      const act = payload.action;
+      if (act === "login") {
+        const u = PREVIEW_MOCK_DB.Users.find(x =>
+          (x.username.toLowerCase() === String(payload.username).toLowerCase() || x.nidn_nim === payload.username) &&
+          x.password === payload.password
+        );
+        if (!u) return { status: "error", message: "Username/Password preview tidak cocok (gunakan admin123)." };
+        return { status: "success", user: u };
+      }
+      if (act === "getAllData") return { status: "success", data: PREVIEW_MOCK_DB };
+      if (act === "saveRecord") {
+        const list = PREVIEW_MOCK_DB[payload.sheet] || [];
+        const rec = Object.assign({}, payload.record);
+        if (!rec.id) { rec.id = payload.sheet.substring(0, 3).toUpperCase() + "-" + Date.now(); list.push(rec); }
+        else { const i = list.findIndex(x => x.id === rec.id); if (i > -1) list[i] = rec; else list.push(rec); }
+        return { status: "success", record: rec };
+      }
+      if (act === "deleteRecord") {
+        const list = PREVIEW_MOCK_DB[payload.sheet] || [];
+        const i = list.findIndex(x => x.id === payload.id);
+        if (i > -1) list.splice(i, 1);
+        return { status: "success", message: "Data simulasi dihapus." };
+      }
+      return { status: "success" };
+    }
+    // ===== PREVIEW:END =====
+
+    // =========================================================================
+    // TRANSPORT ANTI-CORS (GET + JSONP FALLBACK + POST FILE)
+    // =========================================================================
+    function jsonpRequest(url) {
+      return new Promise((resolve, reject) => {
+        const cbName = "gasCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const script = document.createElement("script");
+        window[cbName] = function(data) {
+          delete window[cbName];
+          script.remove();
+          resolve(data);
+        };
+        script.onerror = function() {
+          delete window[cbName];
+          script.remove();
+          reject(new Error("Script load error"));
+        };
+        const u = new URL(url);
+        u.searchParams.set("callback", cbName);
+        script.src = u.toString();
+        document.body.appendChild(script);
+      });
+    }
+
+    async function apiCall(payload) {
+      if (IS_PREVIEW) {
+        return handlePreviewApi(payload);
+      }
+      if (!GAS_URL || GAS_URL.indexOf("TEMPEL_URL") !== -1 || GAS_URL.indexOf("script.google.com") === -1) {
+        return {
+          status: "error",
+          message: "GAS_URL belum diisi dengan Web App URL Google Apps Script (/exec)."
+        };
+      }
+
+      const isLargePayload = payload.action === "uploadFile" || payload.action === "bulkSaveRecords";
+      if (!isLargePayload) {
+        const url = new URL(GAS_URL);
+        Object.keys(payload).forEach(key => {
+          const val = typeof payload[key] === "object" ? JSON.stringify(payload[key]) : payload[key];
+          url.searchParams.append(key, val);
+        });
+        try {
+          const res = await fetch(url.toString(), { method: "GET", redirect: "follow" });
+          const text = await res.text();
+          return JSON.parse(text);
+        } catch (fetchErr) {
+          try {
+            return await jsonpRequest(url.toString());
+          } catch (jsonpErr) {
+            return {
+              status: "error",
+              message: "Gagal terhubung ke server. Pastikan Web App di-deploy dengan akses 'Anyone' menggunakan akun @gmail.com."
+            };
+          }
+        }
+      } else {
+        try {
+          const res = await fetch(GAS_URL, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          return await res.json();
+        } catch (err) {
+          return { status: "error", message: "Gagal mengirim data ke server: " + err.message };
+        }
+      }
+    }
+
+    async function syncDatabase(silent = false) {
+      const res = await apiCall({ action: "getAllData" });
+      if (res.status === "success" && res.data) {
+        appState.db = Object.assign({}, appState.db, res.data);
+        if (appState.user) {
+          const freshUser = appState.db.Users.find(u => u.id === appState.user.id);
+          if (freshUser) {
+            if (String(freshUser.status).toLowerCase() === "nonaktif") {
+              handleLogout();
+              showToast("Akun Anda telah dinonaktifkan oleh Admin.");
+              return;
+            }
+            appState.user = freshUser;
+            localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(freshUser));
+          }
+        }
+        updateNotifBadge();
+        renderSidebar();
+        renderCurrentView();
+      } else if (!silent) {
+        showToast(res.message || "Gagal menyinkronkan data.");
+      }
+    }
+
+    // =========================================================================
+    // AUTENTIKASI & SESI PERMANEN (ANTI-LOGOUT SAAT RELOAD)
+    // =========================================================================
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById("loginUsername").value;
+      const password = document.getElementById("loginPassword").value;
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true; btn.textContent = "Memverifikasi Akun...";
+
+      const res = await apiCall({ action: "login", username, password });
+      btn.disabled = false; btn.textContent = "MASUK KE PORTAL";
+
+      if (res.status === "success" && res.user) {
+        appState.user = res.user;
+        appState.activeMenu = "beranda";
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(res.user));
+        enterAppShell();
+        await syncDatabase();
+      } else {
+        showToast(res.message || "Gagal masuk. Periksa kembali kredensial Anda.");
+      }
+    }
+
+    function restoreSessionOnReload() {
+      const saved = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (!saved) return;
+      try {
+        const parsedUser = JSON.parse(saved);
+        if (parsedUser && parsedUser.id && parsedUser.role) {
+          appState.user = parsedUser;
+          enterAppShell();
+          syncDatabase(true);
+        }
+      } catch (e) {
+        localStorage.removeItem(SESSION_STORAGE_KEY);
+      }
+    }
+
+    function enterAppShell() {
+      const u = appState.user;
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("appShell").classList.add("active");
+      document.getElementById("roleBadgeTop").textContent = u.role.toUpperCase();
+      document.getElementById("sidebarAvatar").textContent = (u.nama || "U").charAt(0).toUpperCase();
+      document.getElementById("sidebarName").textContent = u.nama;
+      document.getElementById("sidebarMeta").textContent = (u.nidn_nim ? u.nidn_nim + " • " : "") + (u.prodi || "STIT Global Nusantara");
+      document.getElementById("heroUserName").textContent = u.nama;
+      renderSidebar();
+      renderCurrentView();
+    }
+
+    function handleLogout() {
+      if (appState.cbtExamTimer) clearInterval(appState.cbtExamTimer);
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      appState.user = null;
+      appState.selectedKelasId = null;
+      document.getElementById("appShell").classList.remove("active");
+      document.getElementById("loginScreen").style.display = "flex";
+      document.getElementById("loginPassword").value = "";
+      showToast("Anda telah keluar dari sistem.");
+    }
+
+    // =========================================================================
+    // NAVIGASI SIDEBAR SESUAI ROLE
+    // =========================================================================
+    function renderSidebar() {
+      const role = appState.user.role;
+      const nav = document.getElementById("sidebarNav");
+      const unreadNotif = appState.db.Notifikasi.filter(n => n.target_user_id === appState.user.id && n.dibaca !== "Ya").length;
+
+      if (role === "Admin") {
+        nav.innerHTML = `
+          <button type="button" class="nav-item ${appState.activeMenu === 'beranda' ? 'active' : ''}" onclick="navigateTo('beranda')">&#127968; Beranda &amp; Pengumuman</button>
+          <button type="button" class="nav-item ${appState.activeMenu === 'akun_dosen' ? 'active' : ''}" onclick="navigateTo('akun_dosen')">&#128104;&#8205;&#127979; Akun &amp; Password Dosen</button>
+          <button type="button" class="nav-item ${appState.activeMenu === 'akun_mhs' ? 'active' : ''}" onclick="navigateTo('akun_mhs')">&#127891; Akun &amp; Password Mahasiswa</button>
+          <button type="button" class="nav-item ${appState.activeMenu === 'profil' ? 'active' : ''}" onclick="navigateTo('profil')">&#128274; Profil &amp; Password Saya</button>
+          <div class="nav-divider"></div>
+          <button type="button" class="nav-item" onclick="handleLogout()">&#128682; Keluar</button>
+        `;
+        return;
+      }
+
+      if (role === "Dosen") {
+        const isMk = appState.activeMenu === "mata_kuliah" || appState.activeMenu === "ruang_dosen";
+        const isCbt = appState.activeMenu === "cbt_dosen";
+        nav.innerHTML = `
+          <button type="button" class="nav-item ${appState.activeMenu === 'beranda' ? 'active' : ''}" onclick="navigateTo('beranda')">&#127968; Beranda</button>
+          <button type="button" class="nav-item ${appState.activeMenu === 'profil' ? 'active' : ''}" onclick="navigateTo('profil')">&#128100; Profil Saya</button>
+          <button type="button" class="nav-item ${isMk ? 'active' : ''}" onclick="navigateDosenMk('utama')">&#128218; Mata Kuliah</button>
+          <div class="nav-sub-group">
+            <button type="button" class="nav-sub-item ${isMk && appState.dosenSubMenu === 'utama' ? 'active' : ''}" onclick="navigateDosenMk('utama')">&#9656; Utama</button>
+            <button type="button" class="nav-sub-item ${isMk && appState.dosenSubMenu === 'team' ? 'active' : ''}" onclick="navigateDosenMk('team')">&#9656; Team Teaching</button>
+            <button type="button" class="nav-sub-item ${isMk && appState.dosenSubMenu === 'arsip' ? 'active' : ''}" onclick="navigateDosenMk('arsip')">&#9656; Arsip Mata Kuliah</button>
+          </div>
+          <button type="button" class="nav-item ${isCbt ? 'active' : ''}" onclick="navigateDosenCbt('bank_soal')">&#128187; Kuis / CBT</button>
+          <div class="nav-sub-group">
+            <button type="button" class="nav-sub-item ${isCbt && appState.cbtSubMenu === 'bank_soal' ? 'active' : ''}" onclick="navigateDosenCbt('bank_soal')">&#9656; Bank Soal</button>
+            <button type="button" class="nav-sub-item ${isCbt && appState.cbtSubMenu === 'kelas_ujian' ? 'active' : ''}" onclick="navigateDosenCbt('kelas_ujian')">&#9656; Kelas Ujian</button>
+            <button type="button" class="nav-sub-item ${isCbt && appState.cbtSubMenu === 'arsip_bank' ? 'active' : ''}" onclick="navigateDosenCbt('arsip_bank')">&#9656; Arsip Bank Soal</button>
+            <button type="button" class="nav-sub-item ${isCbt && appState.cbtSubMenu === 'arsip_ujian' ? 'active' : ''}" onclick="navigateDosenCbt('arsip_ujian')">&#9656; Arsip Kelas Ujian</button>
+          </div>
+          <button type="button" class="nav-item ${appState.activeMenu === 'pemberitahuan' ? 'active' : ''}" onclick="navigateTo('pemberitahuan')">&#128276; Pemberitahuan (${unreadNotif})</button>
+          <div class="nav-divider"></div>
+          <button type="button" class="nav-item" onclick="handleLogout()">&#128682; Keluar</button>
+        `;
+        return;
+      }
+
+      nav.innerHTML = `
+        <button type="button" class="nav-item ${appState.activeMenu === 'beranda' ? 'active' : ''}" onclick="navigateTo('beranda')">&#127968; Beranda</button>
+        <button type="button" class="nav-item ${appState.activeMenu === 'profil' ? 'active' : ''}" onclick="navigateTo('profil')">&#128100; Profil Saya</button>
+        <button type="button" class="nav-item ${appState.activeMenu === 'pemberitahuan' ? 'active' : ''}" onclick="navigateTo('pemberitahuan')">&#128276; Pemberitahuan (${unreadNotif})</button>
+        <button type="button" class="nav-item ${appState.activeMenu === 'matkul_mhs' || appState.activeMenu === 'ruang_mhs' ? 'active' : ''}" onclick="navigateTo('matkul_mhs')">&#128218; Mata Kuliah</button>
+        <button type="button" class="nav-item ${appState.activeMenu === 'ujian_mhs' ? 'active' : ''}" onclick="navigateTo('ujian_mhs')">&#128187; Ujian Online</button>
+        <div class="nav-divider"></div>
+        <button type="button" class="nav-item" onclick="handleLogout()">&#128682; Keluar</button>
+      `;
+    }
+
+    function navigateTo(menu) {
+      appState.activeMenu = menu;
+      document.getElementById("sidebar").classList.remove("open");
+      renderSidebar();
+      renderCurrentView();
+    }
+    function navigateDosenMk(sub) {
+      appState.activeMenu = "mata_kuliah";
+      appState.dosenSubMenu = sub;
+      document.getElementById("sidebar").classList.remove("open");
+      renderSidebar();
+      renderCurrentView();
+    }
+    function navigateDosenCbt(sub) {
+      appState.activeMenu = "cbt_dosen";
+      appState.cbtSubMenu = sub;
+      appState.selectedPaketId = null;
+      appState.selectedUjianId = null;
+      document.getElementById("sidebar").classList.remove("open");
+      renderSidebar();
+      renderCurrentView();
+    }
+    function toggleSidebar() { document.getElementById("sidebar").classList.toggle("open"); }
+
+    function renderCurrentView() {
+      const c = document.getElementById("mainContent");
+      const role = appState.user.role;
+      if (appState.activeMenu === "profil") { renderProfilView(c); return; }
+      if (appState.activeMenu === "pemberitahuan") { renderNotifikasiView(c); return; }
+      if (role === "Admin") renderAdminView(c);
+      else if (role === "Dosen") renderDosenView(c);
+      else renderMahasiswaView(c);
+    }
+
+    function renderPengumumanSection() {
+      const list = (appState.db.Pengumuman || []).slice().reverse();
+      if (!list.length) return "";
+      return `
+        <div class="panel-card" style="border-left:5px solid var(--red-600);">
+          <div class="section-header">
+            <h3 class="section-title">&#128227; Pengumuman Kampus</h3>
+            <span class="badge badge-red">${list.length} Informasi</span>
+          </div>
+          ${list.slice(0, 3).map(p => `
+            <div style="padding:12px;background:var(--slate-100);border:1px solid var(--slate-200);border-radius:8px;margin-bottom:8px;">
+              <div style="font-weight:800;color:var(--blue-900);font-size:14px;">${esc(p.judul)}</div>
+              <div style="font-size:13px;color:var(--slate-700);margin-top:4px;white-space:pre-line;">${esc(p.isi)}</div>
+              <div style="font-size:11px;color:var(--slate-500);margin-top:6px;">Diterbitkan oleh ${esc(p.penulis || "Admin")} &bull; ${esc(p.tanggal)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // ROLE 1: ADMIN
+    // =========================================================================
+    function renderAdminView(c) {
+      const m = appState.activeMenu;
+      const users = appState.db.Users || [];
+      const dosenList = users.filter(u => u.role === "Dosen");
+      const mhsList = users.filter(u => u.role === "Mahasiswa");
+      const pengList = (appState.db.Pengumuman || []).slice().reverse();
+
+      if (m === "beranda") {
+        c.innerHTML = `
+          <div class="quick-actions-grid" style="grid-template-columns:repeat(3,1fr);">
+            <div class="quick-card" onclick="navigateTo('akun_dosen')">
+              <div class="quick-icon">&#128104;&#8205;&#127979;</div>
+              <div class="quick-title">Total Dosen: ${dosenList.length}</div>
+            </div>
+            <div class="quick-card accent-red" onclick="navigateTo('akun_mhs')">
+              <div class="quick-icon">&#127891;</div>
+              <div class="quick-title">Total Mahasiswa: ${mhsList.length}</div>
+            </div>
+            <div class="quick-card" onclick="syncDatabase()">
+              <div class="quick-icon">&#128260;</div>
+              <div class="quick-title">Sinkronisasi Database</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="section-header">
+              <h2 class="section-title">Kelola Pengumuman Kampus (Tampil di Beranda Dosen &amp; Mahasiswa)</h2>
+              <button type="button" class="btn btn-red btn-sm" onclick="openPengumumanModal()">+ Buat Pengumuman Baru</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Judul Pengumuman</th><th>Isi</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+                <tbody>
+                  ${pengList.length === 0 ? `<tr><td colspan="4">Belum ada pengumuman.</td></tr>` :
+                    pengList.map(p => `
+                      <tr>
+                        <td><strong>${esc(p.judul)}</strong></td>
+                        <td>${esc(p.isi)}</td>
+                        <td>${esc(p.tanggal)}</td>
+                        <td style="white-space:nowrap;">
+                          <button type="button" class="btn btn-primary btn-sm" onclick="openPengumumanModal('${p.id}')">Edit</button>
+                          <button type="button" class="btn btn-red btn-sm" onclick="confirmDeleteRecord('Pengumuman', '${p.id}')">Hapus</button>
+                        </td>
+                      </tr>
+                    `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const targetRole = m === "akun_dosen" ? "Dosen" : "Mahasiswa";
+      const list = targetRole === "Dosen" ? dosenList : mhsList;
+      const nomorLabel = targetRole === "Dosen" ? "NIDN" : "NIM";
+
+      c.innerHTML = `
+        <div style="margin-top:-32px;">
+          <div class="panel-card">
+            <div class="section-header">
+              <h2 class="section-title">Manajemen Akun &amp; Password ${targetRole}</h2>
+              <button type="button" class="btn btn-emerald btn-sm" onclick="openUserModal('${targetRole}')">+ Tambah ${targetRole}</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>No</th><th>${nomorLabel}</th><th>Nama Lengkap</th><th>Username</th><th>Program Studi</th><th>Status</th><th>Aksi</th></tr>
+                </thead>
+                <tbody>
+                  ${list.length === 0 ? `<tr><td colspan="7">Belum ada akun ${targetRole}.</td></tr>` :
+                    list.map((u, idx) => `
+                      <tr>
+                        <td>${idx + 1}</td>
+                        <td><strong>${esc(u.nidn_nim)}</strong></td>
+                        <td>${esc(u.nama)}</td>
+                        <td><code>${esc(u.username)}</code></td>
+                        <td>${esc(u.prodi || "-")}</td>
+                        <td><span class="badge ${u.status === 'Nonaktif' ? 'badge-red' : 'badge-green'}">${esc(u.status || "Aktif")}</span></td>
+                        <td style="white-space:nowrap;">
+                          <button type="button" class="btn btn-primary btn-sm" onclick="openUserModal('${targetRole}', '${u.id}')">Edit</button>
+                          <button type="button" class="btn btn-amber btn-sm" onclick="resetUserPassword('${u.id}')">Reset PW</button>
+                          <button type="button" class="btn btn-outline btn-sm" onclick="toggleUserStatus('${u.id}')">${u.status === 'Nonaktif' ? 'Aktifkan' : 'Nonaktif'}</button>
+                          <button type="button" class="btn btn-red btn-sm" onclick="confirmDeleteRecord('Users', '${u.id}')">Hapus</button>
+                        </td>
+                      </tr>
+                    `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPengumumanModal(id = "") {
+      const existing = id ? appState.db.Pengumuman.find(x => x.id === id) : {};
+      openModal(id ? "Edit Pengumuman Kampus" : "Terbitkan Pengumuman Kampus", `
+        <form onsubmit="savePengumuman(event, '${id}')">
+          <div class="form-group">
+            <label class="form-label">Judul Pengumuman *</label>
+            <input type="text" id="pengJudul" class="form-control" value="${esc(existing.judul || "")}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Isi Pengumuman *</label>
+            <textarea id="pengIsi" class="form-control resizable-vertical" rows="4" required>${esc(existing.isi || "")}</textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">SIMPAN &amp; TERBITKAN</button>
+        </form>
+      `);
+    }
+
+    async function savePengumuman(e, id) {
+      e.preventDefault();
+      const rec = {
+        id: id || "",
+        judul: document.getElementById("pengJudul").value.trim(),
+        isi: document.getElementById("pengIsi").value.trim(),
+        penulis: appState.user.nama,
+        tanggal: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" })
+      };
+      const res = await apiCall({ action: "saveRecord", sheet: "Pengumuman", record: rec });
+      if (res.status === "success") { closeModal(); showToast("Pengumuman berhasil disimpan."); await syncDatabase(); }
+      else showToast(res.message);
+    }
+
+    function openUserModal(role, id = "") {
+      const existing = id ? appState.db.Users.find(x => x.id === id) : {};
+      const nomorLabel = role === "Dosen" ? "NIDN" : "NIM";
+      openModal(id ? `Edit Akun ${role}` : `Tambah Akun ${role} Baru`, `
+        <form onsubmit="saveUserAccount(event, '${role}', '${id}')">
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">${nomorLabel} *</label><input type="text" id="usrNomor" class="form-control" value="${esc(existing.nidn_nim || "")}" required /></div>
+            <div class="form-group"><label class="form-label">Username Login *</label><input type="text" id="usrLogin" class="form-control" value="${esc(existing.username || "")}" required /></div>
+          </div>
+          <div class="form-group"><label class="form-label">Nama Lengkap &amp; Gelar *</label><input type="text" id="usrNama" class="form-control" value="${esc(existing.nama || "")}" required /></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Program Studi</label><input type="text" id="usrProdi" class="form-control" value="${esc(existing.prodi || "")}" placeholder="Contoh: Pendidikan Agama Islam" /></div>
+            <div class="form-group"><label class="form-label">Email</label><input type="email" id="usrEmail" class="form-control" value="${esc(existing.email || "")}" /></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">${id ? "Password Baru (Kosongkan jika tidak diubah)" : "Password Awal *"}</label>
+            <input type="text" id="usrPass" class="form-control" value="${id ? "" : "admin123"}" ${id ? "" : "required"} />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">SIMPAN AKUN ${role.toUpperCase()}</button>
+        </form>
+      `);
+    }
+
+    async function saveUserAccount(e, role, id) {
+      e.preventDefault();
+      const existing = id ? appState.db.Users.find(x => x.id === id) : {};
+      const rec = {
+        id: id || "",
+        username: document.getElementById("usrLogin").value.trim(),
+        password: document.getElementById("usrPass").value.trim(),
+        nama: document.getElementById("usrNama").value.trim(),
+        nidn_nim: document.getElementById("usrNomor").value.trim(),
+        email: document.getElementById("usrEmail").value.trim(),
+        prodi: document.getElementById("usrProdi").value.trim(),
+        role: role,
+        status: existing.status || "Aktif",
+        wajib_ganti_pw: "Tidak"
+      };
+      const res = await apiCall({ action: "saveRecord", sheet: "Users", record: rec });
+      if (res.status === "success") { closeModal(); showToast(`Akun ${role} berhasil disimpan.`); await syncDatabase(); }
+      else showToast(res.message);
+    }
+
+    async function resetUserPassword(id) {
+      const u = appState.db.Users.find(x => x.id === id);
+      if (!u) return;
+      const res = await apiCall({ action: "saveRecord", sheet: "Users", record: Object.assign({}, u, { password: "admin123" }) });
+      if (res.status === "success") showToast(`Password ${u.nama} direset menjadi: admin123`);
+    }
+
+    async function toggleUserStatus(id) {
+      const u = appState.db.Users.find(x => x.id === id);
+      if (!u) return;
+      const next = u.status === "Nonaktif" ? "Aktif" : "Nonaktif";
+      const res = await apiCall({ action: "saveRecord", sheet: "Users", record: Object.assign({}, u, { status: next }) });
+      if (res.status === "success") { showToast(`Status akun diubah menjadi ${next}.`); await syncDatabase(); }
+    }
+
+    // =========================================================================
+    // ROLE 2: DOSEN
+    // =========================================================================
+    function renderDosenView(c) {
+      const m = appState.activeMenu;
+      const uid = appState.user.id;
+      const allKelas = appState.db.Kelas || [];
+      const myUtama = allKelas.filter(k => k.dosen_id === uid && k.status !== "Arsip");
+      const myTeam = allKelas.filter(k => (k.team_teaching || "").split(",").includes(uid) && k.dosen_id !== uid && k.status !== "Arsip");
+      const myArsip = allKelas.filter(k => (k.dosen_id === uid || (k.team_teaching || "").split(",").includes(uid)) && k.status === "Arsip");
+
+      if (m === "beranda") {
+        c.innerHTML = `
+          <div class="quick-actions-grid" style="grid-template-columns:repeat(3,1fr);">
+            <div class="quick-card" onclick="navigateTo('profil')"><div class="quick-icon">&#128100;</div><div class="quick-title">Profil Saya</div></div>
+            <div class="quick-card accent-red" onclick="navigateDosenMk('utama')"><div class="quick-icon">&#128218;</div><div class="quick-title">Mata Kuliah (${myUtama.length + myTeam.length})</div></div>
+            <div class="quick-card" onclick="navigateDosenCbt('bank_soal')"><div class="quick-icon">&#128187;</div><div class="quick-title">Kuis / CBT Online</div></div>
+          </div>
+          ${renderPengumumanSection()}
+          <div class="panel-card">
+            <div class="section-header">
+              <h2 class="section-title">Mata Kuliah Aktif Anda</h2>
+              <button type="button" class="btn btn-emerald btn-sm" onclick="openKelasModal()">+ Buat Mata Kuliah Baru</button>
+            </div>
+            <div class="grid-3">
+              ${[...myUtama, ...myTeam].map(k => `
+                <div class="course-card" onclick="openDosenClassroom('${k.id}')">
+                  <div class="course-cover" ${k.sampul ? `style="background-image:linear-gradient(to top,rgba(23,37,84,0.9),rgba(29,78,216,0.3)),url('${esc(k.sampul)}');background-size:cover;"` : ""}>
+                    <span class="course-cover-badge">${esc(k.kode)}</span>
+                    <div style="font-weight:800;font-size:14px;">${esc(k.nama_mk)}</div>
+                  </div>
+                  <div class="course-body">
+                    <span>${esc(k.prodi || "-")} &bull; ${esc(k.jenis_perkuliahan || "Online")}</span>
+                    <span class="badge badge-blue">Masuk</span>
+                  </div>
+                </div>
+              `).join("") || `<p style="color:var(--slate-500);font-size:13px;">Belum ada mata kuliah aktif. Klik <strong>+ Buat Mata Kuliah Baru</strong>.</p>`}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (m === "mata_kuliah") {
+        const sub = appState.dosenSubMenu;
+        const list = sub === "utama" ? myUtama : sub === "team" ? myTeam : myArsip;
+        const title = sub === "utama" ? "Daftar Mata Kuliah Utama" : sub === "team" ? "Daftar Mata Kuliah Team Teaching" : "Arsip Mata Kuliah";
+        c.innerHTML = `
+          <div style="margin-top:-32px;">
+            <div class="panel-card">
+              <div class="section-header">
+                <div>
+                  <h2 class="section-title">${title}</h2>
+                  <p style="font-size:12px;color:var(--slate-500);margin-top:2px;">Setiap mata kuliah memiliki Kode Unik yang dibagikan kepada mahasiswa untuk bergabung.</p>
+                </div>
+                ${sub === "utama" ? `<button type="button" class="btn btn-emerald" onclick="openKelasModal()">+ BARU</button>` : ""}
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>No</th><th>Kode Unik</th><th>Nama Mata Kuliah</th><th>Prodi / Semester</th><th>Jenis</th><th>Status</th><th>Aksi</th></tr></thead>
+                  <tbody>
+                    ${list.length === 0 ? `<tr><td colspan="7">Tidak ada data pada kategori ini.</td></tr>` :
+                      list.map((k, idx) => `
+                        <tr>
+                          <td>${idx + 1}</td>
+                          <td><strong style="color:var(--blue-800);letter-spacing:1px;">${esc(k.kode)}</strong></td>
+                          <td><strong>${esc(k.nama_mk)}</strong></td>
+                          <td>${esc(k.prodi || "-")} (${esc(k.semester || "-")})</td>
+                          <td><span class="badge badge-blue">${esc(k.jenis_perkuliahan || "Online")}</span></td>
+                          <td><span class="badge ${k.status === 'Arsip' ? 'badge-amber' : 'badge-green'}">${esc(k.status || "Aktif")}</span></td>
+                          <td style="white-space:nowrap;">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="openDosenClassroom('${k.id}')">DETAIL</button>
+                            <button type="button" class="btn btn-emerald btn-sm" onclick="openKelasModal('${k.id}')">UBAH</button>
+                            <button type="button" class="btn btn-amber btn-sm" onclick="toggleArchiveKelas('${k.id}')">${k.status === 'Arsip' ? 'AKTIFKAN' : 'ARSIPKAN'}</button>
+                            <button type="button" class="btn btn-red btn-sm" onclick="confirmDeleteRecord('Kelas', '${k.id}')">HAPUS</button>
+                          </td>
+                        </tr>
+                      `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (m === "ruang_dosen") { renderDosenClassroom(c); return; }
+      if (m === "cbt_dosen") { renderDosenCbtView(c); }
+    }
+
+    function openKelasModal(id = "") {
+      const existing = id ? appState.db.Kelas.find(k => k.id === id) : {};
+      const randomKode = existing.kode || ("GU" + Math.floor(10000 + Math.random() * 89999) + "DC");
+      openModal(id ? "Ubah Mata Kuliah" : "Buat Mata Kuliah Baru", `
+        <form onsubmit="saveKelasForm(event, '${id}', '${randomKode}')">
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Nama Mata Kuliah *</label><input type="text" id="klsNama" class="form-control" value="${esc(existing.nama_mk || "")}" required /></div>
+            <div class="form-group"><label class="form-label">Program Studi</label><input type="text" id="klsProdi" class="form-control" value="${esc(existing.prodi || appState.user.prodi || "")}" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Semester</label>
+              <select id="klsSem" class="form-control">
+                <option value="GANJIL" ${existing.semester === 'GANJIL' ? 'selected' : ''}>GANJIL</option>
+                <option value="GENAP" ${existing.semester === 'GENAP' ? 'selected' : ''}>GENAP</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Sampul (Upload Gambar Opsional)</label><input type="file" id="klsSampulFile" class="form-control" accept="image/*" /></div>
+          </div>
+          <div class="form-group"><label class="form-label">Deskripsi Pendek</label><input type="text" id="klsDescPendek" class="form-control" value="${esc(existing.deskripsi_pendek || "")}" /></div>
+          <div class="form-group"><label class="form-label">Apa saja yang akan dipelajari? (Opsional)</label>${renderRichEditor("klsDescPanjang", existing.deskripsi_panjang || "")}</div>
+          <button type="submit" class="btn btn-primary btn-block">SIMPAN MATA KULIAH</button>
+        </form>
+      `);
+    }
+
+    async function saveKelasForm(e, id, defaultKode) {
+      e.preventDefault();
+      const existing = id ? appState.db.Kelas.find(k => k.id === id) : {};
+      let sampulUrl = existing.sampul || "";
+      const fileInput = document.getElementById("klsSampulFile");
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const up = await uploadBrowserFile(fileInput.files[0]);
+        if (up) sampulUrl = up.file_url;
+      }
+      const rec = {
+        id: id || "", kode: existing.kode || defaultKode,
+        nama_mk: document.getElementById("klsNama").value.trim(),
+        prodi: document.getElementById("klsProdi").value.trim(),
+        semester: document.getElementById("klsSem").value,
+        jenis_perkuliahan: existing.jenis_perkuliahan || "Online",
+        deskripsi_pendek: document.getElementById("klsDescPendek").value.trim(),
+        deskripsi_panjang: document.getElementById("klsDescPanjang").innerHTML,
+        sampul: sampulUrl,
+        dosen_id: existing.dosen_id || appState.user.id,
+        dosen_nama: existing.dosen_nama || appState.user.nama,
+        team_teaching: existing.team_teaching || "",
+        status: existing.status || "Aktif"
+      };
+      const res = await apiCall({ action: "saveRecord", sheet: "Kelas", record: rec });
+      if (res.status === "success") { closeModal(); showToast("Mata kuliah berhasil disimpan."); await syncDatabase(); }
+      else showToast(res.message);
+    }
+
+    async function toggleArchiveKelas(id) {
+      const k = appState.db.Kelas.find(x => x.id === id);
+      if (!k) return;
+      const next = k.status === "Arsip" ? "Aktif" : "Arsip";
+      const res = await apiCall({ action: "saveRecord", sheet: "Kelas", record: Object.assign({}, k, { status: next }) });
+      if (res.status === "success") { showToast(`Status kelas diubah menjadi ${next}.`); await syncDatabase(); }
+    }
+
+    function openDosenClassroom(kelasId) {
+      appState.selectedKelasId = kelasId;
+      appState.dosenRoomTab = "matkul";
+      appState.activeMenu = "ruang_dosen";
+      renderCurrentView();
+    }
+
+    function renderDosenClassroom(c) {
+      const kls = appState.db.Kelas.find(k => k.id === appState.selectedKelasId);
+      if (!kls) { navigateDosenMk("utama"); return; }
+      const tab = appState.dosenRoomTab;
+      const teamIds = (kls.team_teaching || "").split(",").filter(Boolean);
+      const teamNames = teamIds.map(tid => (appState.db.Users.find(u => u.id === tid) || {}).nama).filter(Boolean).join("; ");
+
+      c.innerHTML = `
+        <div class="dosen-class-hero">
+          <div class="krs-giant-row">
+            <span class="krs-giant-code">${esc(kls.kode)}</span>
+            <button type="button" class="btn btn-primary btn-sm btn-pill" onclick="openEditKodeModal('${kls.id}')">&#9998; Ubah Kode</button>
+            <button type="button" class="btn btn-emerald btn-sm btn-pill" onclick="copyText('${esc(kls.kode)}')">&#128203; Salin</button>
+          </div>
+          <p style="text-align:center;font-size:12px;color:var(--slate-500);margin-bottom:14px;">(Kode mata kuliah di atas dibagikan kepada mahasiswa untuk bergabung ke mata kuliah)</p>
+          <div class="grid-2" style="font-size:13px;border-top:1px solid var(--slate-200);padding-top:12px;">
+            <div>
+              <div style="margin-bottom:6px;"><strong>Nama Mata Kuliah:</strong> ${esc(kls.nama_mk)}</div>
+              <div style="margin-bottom:6px;"><strong>Jenis Perkuliahan:</strong>
+                ${["Online", "Offline", "Blended"].map(jp => `
+                  <label style="margin-left:10px;cursor:pointer;">
+                    <input type="radio" name="jenisPerkuliahan" value="${jp}" ${(kls.jenis_perkuliahan || "Online") === jp ? "checked" : ""} onchange="updateJenisPerkuliahan('${kls.id}', '${jp}')" /> ${jp}
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+            <div>
+              <div style="margin-bottom:6px;"><strong>Program Studi:</strong> ${esc(kls.prodi || "-")} (${esc(kls.semester || "-")})</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span><strong>Team Teaching:</strong> ${esc(teamNames || "-")}</span>
+                ${kls.dosen_id === appState.user.id ? `<button type="button" class="btn btn-emerald btn-sm btn-pill" onclick="openTeamTeachingModal('${kls.id}')">+ ATUR TEAM TEACHING</button>` : ""}
+              </div>
+            </div>
+          </div>
+          <div class="pill-nav-row">
+            <button type="button" class="pill-tab blue ${tab === 'matkul' ? 'active' : ''}" onclick="switchDosenTab('matkul')">MATA KULIAH</button>
+            <button type="button" class="pill-tab green ${tab === 'mahasiswa' ? 'active' : ''}" onclick="switchDosenTab('mahasiswa')">DAFTAR MAHASISWA</button>
+            <button type="button" class="pill-tab amber ${tab === 'penugasan' ? 'active' : ''}" onclick="switchDosenTab('penugasan')">PENUGASAN</button>
+            <button type="button" class="pill-tab brown ${tab === 'presensi' ? 'active' : ''}" onclick="switchDosenTab('presensi')">REKAP PRESENSI</button>
+            <button type="button" class="pill-tab navy ${tab === 'agenda' ? 'active' : ''}" onclick="switchDosenTab('agenda')">AGENDA MENGAJAR</button>
+          </div>
+        </div>
+        <div id="dosenTabBody"></div>
+      `;
+
+      const body = document.getElementById("dosenTabBody");
+      if (tab === "matkul") renderDosenTabMatkul(body, kls);
+      else if (tab === "mahasiswa") renderDosenTabMahasiswa(body, kls);
+      else if (tab === "penugasan") renderDosenTabPenugasan(body, kls);
+      else if (tab === "presensi") renderDosenTabRekapPresensi(body, kls);
+      else if (tab === "agenda") renderDosenTabAgenda(body, kls);
+    }
+
+    function switchDosenTab(tab) { appState.dosenRoomTab = tab; renderCurrentView(); }
+
+    function openEditKodeModal(kelasId) {
+      const kls = appState.db.Kelas.find(k => k.id === kelasId);
+      openModal("Ubah Kode Mata Kuliah", `
+        <form onsubmit="saveNewKodeKelas(event, '${kelasId}')">
+          <div class="form-group"><label class="form-label">Kode Unik Mata Kuliah</label><input type="text" id="editKodeVal" class="form-control" value="${esc(kls.kode)}" style="text-transform:uppercase;font-weight:800;" required /></div>
+          <button type="submit" class="btn btn-primary btn-block">SIMPAN KODE</button>
+        </form>
+      `);
+    }
+
+    async function saveNewKodeKelas(e, kelasId) {
+      e.preventDefault();
+      const kls = appState.db.Kelas.find(k => k.id === kelasId);
+      const newKode = document.getElementById("editKodeVal").value.trim().toUpperCase();
+      const res = await apiCall({ action: "saveRecord", sheet: "Kelas", record: Object.assign({}, kls, { kode: newKode }) });
+      if (res.status === "success") { closeModal(); showToast("Kode mata kuliah diperbarui."); await syncDatabase(); }
+    }
+
+    async function updateJenisPerkuliahan(kelasId, jp) {
+      const kls = appState.db.Kelas.find(k => k.id === kelasId);
+      const res = await apiCall({ action: "saveRecord", sheet: "Kelas", record: Object.assign({}, kls, { jenis_perkuliahan: jp }) });
+      if (res.status === "success") { kls.jenis_perkuliahan = jp; showToast("Jenis perkuliahan diubah menjadi: " + jp); }
+    }
+
+    function openTeamTeachingModal(kelasId) {
+      const kls = appState.db.Kelas.find(k => k.id === kelasId);
+      const selected = (kls.team_teaching || "").split(",").filter(Boolean);
+      const dosenLain = appState.db.Users.filter(u => u.role === "Dosen" && u.id !== kls.dosen_id);
+      openModal("Atur Dosen Team Teaching", `
+        <form onsubmit="saveTeamTeaching(event, '${kelasId}')">
+          <div class="form-group">
+            <label class="form-label">Pilih Dosen Anggota Team Teaching:</label>
+            ${dosenLain.length === 0 ? `<p style="font-size:13px;color:var(--slate-500);">Belum ada akun dosen lain.</p>` :
+              dosenLain.map(d => `<label style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;"><input type="checkbox" class="tt-chk" value="${d.id}" ${selected.includes(d.id) ? "checked" : ""} /> ${esc(d.nama)} (${esc(d.nidn_nim)})</label>`).join("")}
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">SIMPAN TEAM TEACHING</button>
+        </form>
+      `);
+    }
+
+    async function saveTeamTeaching(e, kelasId) {
+      e.preventDefault();
+      const kls = appState.db.Kelas.find(k => k.id === kelasId);
+      const checked = Array.from(document.querySelectorAll(".tt-chk:checked")).map(el => el.value).join(",");
+      const res = await apiCall({ action: "saveRecord", sheet: "Kelas", record: Object.assign({}, kls, { team_teaching: checked }) });
+      if (res.status === "success") { closeModal(); showToast("Team teaching berhasil diperbarui."); await syncDatabase(); }
+    }
+
+    function renderDosenTabMatkul(container, kls) {
+      const topiks = appState.db.Topik.filter(t => t.kelas_id === kls.id).sort((a, b) => Number(a.urutan || 0) - Number(b.urutan || 0));
+      container.innerHTML = `
+        <div class="panel-card" style="background:var(--slate-100);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <span style="font-size:13px;font-weight:700;color:var(--slate-700);">Daftar Topik &amp; Materi Pembelajaran (${topiks.length} Topik)</span>
+          <label class="switch-wrap">
+            <span>Matikan/Hidupkan Urutan Topik</span>
+            <input type="checkbox" ${appState.reorderMode ? "checked" : ""} onchange="toggleReorderTopik(this.checked)" />
+            <span class="badge ${appState.reorderMode ? 'badge-green' : 'badge-blue'}">${appState.reorderMode ? 'On (Geser Topik)' : 'Off'}</span>
+          </label>
+        </div>
+
+        <div id="topikListContainer">
+          ${topiks.length === 0 ? `<div class="panel-card"><p style="color:var(--slate-500);font-size:13px;">Belum ada topik belajar. Klik tombol <strong>TAMBAH TOPIK BARU</strong> di bawah.</p></div>` :
+            topiks.map(t => {
+              const materis = appState.db.Materi.filter(m => m.topik_id === t.id);
+              const tugasTopik = appState.db.Tugas.filter(tg => tg.topik_id === t.id);
+              const diskusiTopik = appState.db.Diskusi.filter(d => d.topik_id === t.id && !d.materi_id);
+              const isAbsenOpen = t.presensi_aktif === "Ya";
+              return `
+                <div class="topik-card ${appState.reorderMode ? 'drag-enabled' : ''}" data-topik-id="${t.id}" draggable="${appState.reorderMode ? 'true' : 'false'}" ondragstart="onTopikDragStart(event, '${t.id}')" ondragover="onTopikDragOver(event)" ondrop="onTopikDrop(event, '${t.id}', '${kls.id}')">
+                  <div class="topik-header-row">
+                    <div style="display:flex;gap:12px;align-items:flex-start;flex:1;">
+                      <div style="font-size:20px;color:${appState.reorderMode ? 'var(--red-600)' : 'var(--slate-700)'};padding-top:2px;">&#10021;</div>
+                      <div style="flex:1;">
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                          <h3 style="font-size:16px;font-weight:800;color:var(--slate-900);">${esc(t.judul)}</h3>
+                          ${t.status_arsip === "Ya" ? `<span class="badge badge-amber">Diarsipkan</span>` : ""}
+                          ${t.dijadwalkan === "Ya" ? `<span class="badge badge-blue">&#128197; ${esc(t.tgl_mulai)} ${esc(t.jam_mulai)}</span>` : ""}
+                        </div>
+                        <div style="font-size:12.5px;margin-top:4px;color:${isAbsenOpen ? 'var(--emerald-600)' : 'var(--red-600)'};">
+                          &#9432; ${isAbsenOpen ? `Absensi mandiri aktif (${esc(t.presensi_mulai)} s/d ${esc(t.presensi_selesai)})` : "Absensi mandiri belum disetting / tertutup."}
+                          <button type="button" class="btn btn-red btn-sm" style="padding:2px 8px;margin-left:6px;" onclick="openPresensiTopikModal('${kls.id}', '${t.id}')">[ Atur disini ]</button>
+                        </div>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                          <button type="button" class="btn btn-emerald btn-sm btn-pill" onclick="openMateriModal('${kls.id}', '${t.id}')">+ MATERI</button>
+                          <button type="button" class="btn btn-primary btn-sm btn-pill" onclick="openTugasModal('${kls.id}', '${t.id}')">+ PENUGASAN</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-primary btn-sm btn-pill" onclick="toggleTopikDetail('${t.id}')">DETAIL</button>
+                      <button type="button" class="btn btn-emerald btn-sm btn-pill" onclick="openTopikModal('${kls.id}', '${t.id}')">UBAH</button>
+                      <button type="button" class="btn btn-amber btn-sm btn-pill" onclick="toggleArsipTopik('${t.id}')">${t.status_arsip === 'Ya' ? 'BUKA ARSIP' : 'ARSIPKAN'}</button>
+                      <button type="button" class="btn btn-red btn-sm btn-pill" onclick="confirmDeleteRecord('Topik', '${t.id}')">HAPUS</button>
+                    </div>
+                  </div>
+                  <div id="topikDetail_${t.id}" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--slate-200);">
+                    ${t.deskripsi ? `<div style="font-size:13px;color:var(--slate-700);margin-bottom:10px;">${t.deskripsi}</div>` : ""}
+                    ${materis.map(mat => `
+                      <div class="materi-sub-card">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+                          <div>
+                            <strong style="font-size:14px;color:var(--blue-900);">&#128214; ${esc(mat.judul)}</strong>
+                            <div style="font-size:12.5px;color:var(--slate-700);margin-top:4px;">${mat.deskripsi || ""}</div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                              ${mat.youtube_url ? `<a href="${esc(mat.youtube_url)}" target="_blank" class="badge badge-red">&#9654; Video YouTube</a>` : ""}
+                              ${mat.file_url ? `<a href="${esc(mat.file_url)}" target="_blank" class="badge badge-blue">&#128206; ${esc(mat.file_name || "Unduh File Materi")}</a>` : ""}
+                            </div>
+                          </div>
+                          <div style="display:flex;gap:6px;align-items:center;">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="openMateriModal('${kls.id}', '${t.id}', '${mat.id}')">&#9998;</button>
+                            <button type="button" class="btn btn-red btn-sm" onclick="confirmDeleteRecord('Materi', '${mat.id}')">&#128465;</button>
+                            <button type="button" class="btn btn-emerald btn-sm btn-pill" onclick="openDiskusiModal('${kls.id}', '${t.id}', '${mat.id}')">DISKUSI &rarr;</button>
+                          </div>
+                        </div>
+                      </div>
+                    `).join("")}
+                    ${tugasTopik.map(tg => `
+                      <div style="background:var(--amber-50);border:1px solid #FDE68A;border-radius:8px;padding:10px 12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                        <div><span class="badge badge-amber">Penugasan Topik</span> <strong style="margin-left:6px;font-size:13px;">${esc(tg.judul)}</strong> <small style="color:var(--red-600);margin-left:8px;">Batas: ${esc(tg.tgl_deadline)} ${esc(tg.jam_deadline)}</small></div>
+                        <div><button type="button" class="btn btn-primary btn-sm" onclick="openTugasModal('${kls.id}', '${t.id}', '${tg.id}')">Edit</button> <button type="button" class="btn btn-red btn-sm" onclick="confirmDeleteRecord('Tugas', '${tg.id}')">Hapus</button></div>
+                      </div>
+                    `).join("")}
+                    <div style="margin-top:12px;background:var(--slate-100);padding:12px;border-radius:8px;">
+                      <div style="font-size:12.5px;font-weight:800;color:var(--blue-900);margin-bottom:6px;">&#128172; Diskusi Topik (${diskusiTopik.length} Tanggapan)</div>
+                      <form onsubmit="submitDiskusi(event, '${kls.id}', '${t.id}', '')" style="margin-bottom:10px;">
+                        <textarea id="diskInput_${t.id}" class="form-control resizable-vertical" rows="2" placeholder="Tulis tanggapan atau balasan diskusi pada topik ini..." required></textarea>
+                        <button type="submit" class="btn btn-primary btn-sm" style="margin-top:6px;">KIRIM TANGGAPAN</button>
+                      </form>
+                      ${diskusiTopik.map(d => `
+                        <div style="background:var(--white);border-left:3px solid ${d.user_role === 'Dosen' ? 'var(--red-600)' : 'var(--blue-700)'};padding:8px 10px;border-radius:6px;margin-bottom:6px;font-size:12.5px;">
+                          <strong>${esc(d.user_nama)}</strong> <span class="badge ${d.user_role === 'Dosen' ? 'badge-red' : 'badge-blue'}">${esc(d.user_role)}</span>
+                          <small style="color:var(--slate-500);margin-left:6px;">${esc(d.created_at)}</small>
+                          <div style="margin-top:3px;">${esc(d.pesan)}</div>
+                        </div>
+                      `).join("")}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+        </div>
+        <button type="button" class="btn btn-primary btn-pill" onclick="openTopikModal('${kls.id}')">+ TAMBAH TOPIK BARU</button>
+      `;
+    }
+
+    function toggleTopikDetail(id) {
+      const el = document.getElementById("topikDetail_" + id);
+      if (el) el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+    function toggleReorderTopik(checked) {
+      appState.reorderMode = checked;
+      renderCurrentView();
+      if (checked) showToast("Mode Urutan Topik AKTIF. Klik dan geser kartu topik ke atas/bawah.");
+    }
+    function onTopikDragStart(e, topikId) {
+      if (!appState.reorderMode) return;
+      appState.draggedTopikId = topikId;
+      e.currentTarget.classList.add("dragging");
+    }
+    function onTopikDragOver(e) { if (appState.reorderMode) e.preventDefault(); }
+    async function onTopikDrop(e, targetTopikId, kelasId) {
+      e.preventDefault();
+      if (!appState.reorderMode || !appState.draggedTopikId || appState.draggedTopikId === targetTopikId) return;
+      const topiks = appState.db.Topik.filter(t => t.kelas_id === kelasId).sort((a, b) => Number(a.urutan || 0) - Number(b.urutan || 0));
+      const ids = topiks.map(t => t.id);
+      const fromIdx = ids.indexOf(appState.draggedTopikId);
+      const toIdx = ids.indexOf(targetTopikId);
+      if (fromIdx === -1 || toIdx === -1) return;
+      ids.splice(fromIdx, 1); ids.splice(toIdx, 0, appState.draggedTopikId);
+      ids.forEach((id, i) => { const rec = appState.db.Topik.find(t => t.id === id); if (rec) rec.urutan = i + 1; });
+      renderCurrentView();
+      await apiCall({ action: "reorderTopik", orderedIds: ids });
+      showToast("Urutan topik berhasil diperbarui.");
+    }
+
+    function openTopikModal(kelasId, topikId = "") {
+      const existing = topikId ? appState.db.Topik.find(t => t.id === topikId) : {};
+      const isSched = existing.dijadwalkan === "Ya";
+      openModal(topikId ? "Ubah Topik Belajar" : "Buat Topik Belajar", `
+        <form onsubmit="saveTopikForm(event, '${kelasId}', '${topikId}')">
+          <div class="form-group"><label class="form-label">Nama Topik / Judul Topik Baru *</label><input type="text" id="tpkJudul" class="form-control" value="${esc(existing.judul || "")}" required /></div>
+          <div class="form-group"><label class="form-label">Deskripsi / Isi Topik</label>${renderRichEditor("tpkDeskripsi", existing.deskripsi || "")}</div>
+          <div class="form-group">
+            <label class="form-label">Dijadwalkan untuk Agenda Mengajar?</label>
+            <div style="display:flex;gap:16px;margin-bottom:8px;">
+              <label><input type="radio" name="tpkSched" value="Ya" ${isSched ? "checked" : ""} onchange="toggleTopikScheduleFields(true)" /> Ya</label>
+              <label><input type="radio" name="tpkSched" value="Tidak" ${!isSched ? "checked" : ""} onchange="toggleTopikScheduleFields(false)" /> Tidak</label>
+            </div>
+            <div id="tpkSchedFields" class="grid-2" style="display:${isSched ? 'grid' : 'none'};">
+              <div><label class="form-label">Tanggal Mulai *</label><input type="date" id="tpkTglMulai" class="form-control" value="${esc(existing.tgl_mulai || "")}" /></div>
+              <div><label class="form-label">Jam Mulai *</label><input type="time" id="tpkJamMulai" class="form-control" value="${esc(existing.jam_mulai || "")}" /></div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">SIMPAN TOPIK</button>
+        </form>
+      `);
+    }
+
+    function toggleTopikScheduleFields(show) { document.getElementById("tpkSchedFields").style.display = show ? "grid" : "none"; }
+
+    async function saveTopikForm(e, kelasId, topikId) {
+      e.preventDefault();
+      const existing = topikId ? appState.db.Topik.find(t => t.id === topikId) : {};
+      const dijadwalkan = document.querySelector('input[name="tpkSched"]:checked').value;
+      const tglMulai = document.getElementById("tpkTglMulai").value;
+      const jamMulai = document.getElementById("tpkJamMulai").value;
+      if (dijadwalkan === "Ya" && (!tglMulai || !jamMulai)) { showToast("Tanggal Mulai dan Jam Mulai wajib diisi jika topik dijadwalkan."); return; }
+      const count = appState.db.Topik.filter(t => t.kelas_id === kelasId).length;
+      const rec = {
+        id: topikId || "", kelas_id: kelasId, urutan: existing.urutan || (count + 1),
+        judul: document.getElementById("tpkJudul").value.trim(),
+        deskripsi: document.getElementById("tpkDeskripsi").innerHTML,
+        dijadwalkan: dijadwalkan,
+        tgl_mulai: dijadwalkan === "Ya" ? tglMulai : "",
+        jam_mulai: dijadwalkan === "Ya" ? jamMulai : "",
+        presensi_aktif: existing.presensi_aktif || "Tidak",
+        presensi_mulai: existing.presensi_mulai || "",
+        presensi_selesai: existing.presensi_selesai || "",
+        tgl_realisasi: existing.tgl_realisasi || (dijadwalkan === "Ya" ? tglMulai : ""),
+        status_arsip: existing.status_arsip || "Tidak"
+      };
+      const res = await apiCall({ action: "saveRecord", sheet: "Topik", record: rec });
+      if (res.status === "success") { closeModal(); showToast("Topik belajar berhasil disimpan."); await syncDatabase(); }
+      else showToast(res.message);
+    }
+
+    async function toggleArsipTopik(topikId) {
+      const t = appState.db.Topik.find(x => x.id === topikId);
+      if (!t) return;
+      const next = t.status_arsip === "Ya" ? "Tidak" : "Ya";
+      const res = await apiCall({ action: "saveRecord", sheet: "Topik", record: Object.assign({}, t, { status_arsip: next }) });
+      if (res.status === "success") { showToast(next === "Ya" ? "Topik diarsipkan." : "Topik dibuka dari arsip."); await syncDatabase(); }
+    }
+
+    function openMateriModal(kelasId, topikId, materiId = "") {
+      const existing = materiId ? appState.db.Materi.find(m => m.id === materiId) : {};
+      openModal(materiId ? "Ubah Materi Pembelajaran" : "Tambah Materi Baru", `
+        <form onsubmit="saveMateriForm(event, '${kelasId}', '${topikId}', '${materiId}')">
+          <div class="form-group"><label class="form-label">Nama Materi (Wajib) *</label><input type="text" id="matJudul" class="form-control" value="${esc(existing.judul || "")}" required /></div>
+          <div class="form-group"><label class="form-label">Deskripsi / Detail Materi</label>${renderRichEditor("matDeskripsi", existing.deskripsi || "")}</div>
+          <div class="form-group"><label class="form-label">Link Video / YouTube (Opsional)</label><input type="url" id="matYoutube" class="form-control" value="${esc(existing.youtube_url || "")}" placeholder="https://youtu.be/..." /></div>
+          <div class="form-group"><label class="form-label">File Materi (PDF, PPT, Word, Excel, dll. - Opsional)</label><input type="file" id="matFile" class="form-control" /></div>
+          <button type="submit" id="btnSaveMateri" class="btn btn-primary btn-block">SIMPAN MATERI</button>
+        </form>
+      `);
+    }
+
+    async function saveMateriForm(e, kelasId, topikId, materiId) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSaveMateri");
+      btn.disabled = true; btn.textContent = "Menyimpan Materi...";
+      const existing = materiId ? appState.db.Materi.find(m => m.id === materiId) : {};
+      let fileUrl = existing.file_url || "", fileName = existing.file_name || "";
+      const fileInput = document.getElementById("matFile");
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const up = await uploadBrowserFile(fileInput.files[0]);
+        if (up) { fileUrl = up.file_url; fileName = up.file_name; }
+      }
+      const rec = {
+        id: materiId || "", topik_id: topikId, kelas_id: kelasId,
+        judul: document.getElementById("matJudul").value.trim(),
+        deskripsi: document.getElementById("matDeskripsi").innerHTML,
+        youtube_url: document.getElementById("matYoutube").value.trim(),
+        file_url: fileUrl, file_name: fileName,
+        pembuat_nama: existing.pembuat_nama || appState.user.nama,
+        created_at: existing.created_at || new Date().toLocaleDateString("id-ID")
+      };
+      const res = await apiCall({ action: "saveRecord", sheet: "Materi", record: rec });
+      btn.disabled = false; btn.textContent = "SIMPAN MATERI";
+      if (res.status === "success") { closeModal(); showToast("Materi berhasil disimpan."); await syncDatabase(); }
+      else showToast(res.message);
+    }
+
+    function openPresensiTopikModal(kelasId, topikId) {
+      const topik = appState.db.Topik.find(t => t.id === topikId);
+      const enrolled = appState.db.Enrollment.filter(e => e.kelas_id === kelasId && e.status !== "Diblokir");
+      const presList = appState.db.Presensi.filter(p => p.topik_id === topikId);
+      const mStart = (topik.presensi_mulai || "").split(" ");
+      const mEnd = (topik.presensi_selesai || "").split(" ");
+
+      openModal(`Pengaturan Presensi: ${topik.judul}`, `
+        <div style="background:var(--blue-50);padding:12px;border-radius:8px;margin-bottom:14px;">
+          <strong style="font-size:13px;color:var(--blue-900);">Cara 1: Atur Rentang Waktu Absensi Mandiri Mahasiswa</strong>
+          <form onsubmit="savePresensiMandiriTime(event, '${topikId}')" style="margin-top:8px;">
+            <div class="grid-2">
+              <div class="form-group"><label class="form-label">Tanggal Mulai</label><input type="date" id="prsTglMulai" class="form-control" value="${esc(mStart[0] || "")}" required /></div>
+              <div class="form-group"><label class="form-label">Jam Mulai</label><input type="time" id="prsJamMulai" class="form-control" value="${esc(mStart[1] || "")}" required /></div>
+              <div class="form-group"><label class="form-label">Tanggal Selesai</label><input type="date" id="prsTglSelesai" class="form-control" value="${esc(mEnd[0] || "")}" required /></div>
+              <div class="form-group"><label class="form-label">Jam Selesai</label><input type="time" id="prsJamSelesai" class="form-control" value="${esc(mEnd[1] || "")}" required /></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">SIMPAN WAKTU PRESENSI MANDIRI</button>
+          </form>
+        </div>
+        <div>
+          <strong style="font-size:13px;color:var(--slate-900);">Cara 2: Presensi Manual oleh Dosen</strong>
+          <form onsubmit="submitPresensiManual(event, '${kelasId}', '${topikId}')" style="margin-top:8px;">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>NIM</th><th>Nama Mahasiswa</th><th>Keterangan Kehadiran</th></tr></thead>
+                <tbody>
+                  ${enrolled.length === 0 ? `<tr><td colspan="3">Belum ada mahasiswa di kelas ini.</td></tr>` :
+                    enrolled.map(m => {
+                      const existing = presList.find(p => p.mhs_id === m.mhs_id);
+                      const st = existing ? existing.status : "";
+                      return `<tr><td>${esc(m.mhs_nim)}</td><td><strong>${esc(m.mhs_nama)}</strong></td><td>${["Hadir", "Sakit", "Izin", "Alpa"].map(opt => `<label style="margin-right:10px;font-size:12px;"><input type="radio" name="prs_${m.mhs_id}" value="${opt}" ${st === opt ? "checked" : ""} /> ${opt}</label>`).join("")}</td></tr>`;
+                    }).join("")}
+                </tbody>
+              </table>
+            </div>
+            <button type="submit" class="btn btn-emerald btn-block" style="margin-top:10px;">SIMPAN PRESENSI MANUAL</button>
+          </form>
+        </div>
+      `);
+    }
+
+    async function savePresensiMandiriTime(e, topikId) {
+      e.preventDefault();
+      const topik = appState.db.Topik.find(t => t.id === topikId);
+      const mulai = `${document.getElementById("prsTglMulai").value} ${document.getElementById("prsJamMulai").value}`;
+      const selesai = `${document.getElementById("prsTglSelesai").value} ${document.getElementById("prsJamSelesai").value}`;
+      const res = await apiCall({ action: "saveRecord", sheet: "Topik", record: Object.assign({}, topik, { presensi_aktif: "Ya", presensi_mulai: mulai, presensi_selesai: selesai }) });
+      if (res.status === "success") { closeModal(); showToast("Waktu presensi mandiri berhasil diatur."); await syncDatabase(); }
+    }
+
+    async function submitPresensiManual(e, kelasId, topikId) {
+      e.preventDefault();
+      const enrolled = appState.db.Enrollment.filter(x => x.kelas_id === kelasId && x.status !== "Diblokir");
+      const records = [];
+      enrolled.forEach(m => { const sel = document.querySelector(`input[name="prs_${m.mhs_id}"]:checked`); if (sel) records.push({ mhs_id: m.mhs_id, status: sel.value }); });
+      if (!records.length) { showToast("Pilih minimal satu status kehadiran mahasiswa."); return; }
+      const res = await apiCall({ action: "savePresensiManual", kelas_id: kelasId, topik_id: topikId, records });
+      if (res.status === "success") { closeModal(); showToast(res.message); await syncDatabase(); }
+    }
+
+    function renderDosenTabMahasiswa(container, kls) {
+      const enrolled = appState.db.Enrollment.filter(e => e.kelas_id === kls.id);
+      container.innerHTML = `
+        <div class="panel-card">
+          <div class="section-header">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h3 class="section-title">Daftar Mahasiswa (${enrolled.length})</h3>
+              <button type="button" class="btn btn-primary btn-sm btn-pill" onclick="openAddMhsManualModal('${kls.id}')">+ Tambah via NIM</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>No</th><th>NIM</th><th>Nama Lengkap</th><th>Status</th><th>Rekap Presensi</th><th>Rekap Akses Topik</th><th>Aksi</th></tr></thead>
+              <tbody>
+                ${enrolled.length === 0 ? `<tr><td colspan="7">Belum ada mahasiswa yang bergabung ke kelas ini.</td></tr>` :
+                  enrolled.map((e, idx) => {
+                    const isBlocked = e.status === "Diblokir";
+                    return `
+                      <tr>
+                        <td>${idx + 1}</td>
+                        <td>${esc(e.mhs_nim)}</td>
+                        <td><strong>${esc(e.mhs_nama)}</strong></td>
+                        <td><span class="badge ${isBlocked ? 'badge-red' : 'badge-green'}">${isBlocked ? 'Di Blokir' : 'Aktif'}</span></td>
+                        <td><button type="button" class="btn btn-outline btn-sm" onclick="openRekapMhsModal('${kls.id}', '${e.mhs_id}', 'presensi')">Lihat</button></td>
+                        <td><button type="button" class="btn btn-outline btn-sm" onclick="openRekapMhsModal('${kls.id}', '${e.mhs_id}', 'topik')">Lihat</button></td>
+                        <td>${isBlocked ? `<button type="button" class="btn btn-emerald btn-sm" onclick="toggleBlockMhs('${e.id}', 'Aktif')">MASUKAN KEMBALI</button>` : `<button type="button" class="btn btn-red btn-sm" onclick="toggleBlockMhs('${e.id}', 'Diblokir')">BLOKIR</button>`}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openAddMhsManualModal(kelasId) {
+      openModal("Tambah Mahasiswa ke Kelas", `
+        <form onsubmit="addMhsByNim(event, '${kelasId}')">
+          <div class="form-group"><label class="form-label">Masukkan NIM Mahasiswa *</label><input type="text" id="addNimVal" class="form-control" required /></div>
+          <button type="submit" class="btn btn-primary btn-block">TAMBAHKAN</button>
+        </form>
+      `);
+    }
+
+    async function addMhsByNim(e, kelasId) {
+      e.preventDefault();
+      const nim = document.getElementById("addNimVal").value.trim();
+      const mhs = appState.db.Users.find(u => u.role === "Mahasiswa" && u.nidn_nim === nim);
+      if (!mhs) { showToast("Mahasiswa dengan NIM tersebut tidak ditemukan."); return; }
+      if (appState.db.Enrollment.some(x => x.kelas_id === kelasId && x.mhs_id === mhs.id)) { showToast("Mahasiswa sudah terdaftar di kelas ini."); return; }
+      const res = await apiCall({ action: "saveRecord", sheet: "Enrollment", record: { kelas_id: kelasId, mhs_id: mhs.id, mhs_nim: mhs.nidn_nim, mhs_nama: mhs.nama, status: "Aktif", joined_at: new Date().toLocaleDateString("id-ID") } });
+      if (res.status === "success") { closeModal(); showToast("Mahasiswa berhasil ditambahkan."); await syncDatabase(); }
+    }
+
+    async function toggleBlockMhs(enrollId, nextStatus) {
+      const rec = appState.db.Enrollment.find(x => x.id === enrollId);
+      if (!rec) return;
+      const res = await apiCall({ action: "saveRecord", sheet: "Enrollment", record: Object.assign({}, rec, { status: nextStatus }) });
+      if (res.status === "success") { showToast(nextStatus === "Diblokir" ? "Mahasiswa diblokir." : "Mahasiswa dimasukkan kembali."); await syncDatabase(); }
+    }
+
+    function openRekapMhsModal(kelasId, mhsId, mode) {
+      const mhs = appState.db.Users.find(u => u.id === mhsId) || {};
+      const topiks = appState.db.Topik.filter(t => t.kelas_id === kelasId).sort((a, b) => Number(a.urutan) - Number(b.urutan));
+      if (mode === "presensi") {
+        const pres = appState.db.Presensi.filter(p => p.kelas_id === kelasId && p.mhs_id === mhsId);
+        openModal(`Rekap Presensi: ${mhs.nama || ""}`, `<table><thead><tr><th>Topik</th><th>Status</th><th>Waktu</th></tr></thead><tbody>${topiks.map(t => { const p = pres.find(x => x.topik_id === t.id); return `<tr><td>${esc(t.judul)}</td><td><span class="badge ${p ? 'badge-green' : 'badge-red'}">${p ? esc(p.status) : 'Belum Absen'}</span></td><td>${p ? esc(p.waktu_absen) : '-'}</td></tr>`; }).join("")}</tbody></table>`);
+      } else {
+        const akses = appState.db.AksesTopik.filter(a => a.kelas_id === kelasId && a.mhs_id === mhsId);
+        openModal(`Rekap Akses Topik: ${mhs.nama || ""}`, `<table><thead><tr><th>Topik</th><th>Status Akses</th><th>Waktu Akses</th></tr></thead><tbody>${topiks.map(t => { const a = akses.find(x => x.topik_id === t.id); return `<tr><td>${esc(t.judul)}</td><td><span class="badge ${a ? 'badge-green' : 'badge-amber'}">${a ? 'Sudah Diakses' : 'Belum Diakses'}</span></td><td>${a ? esc(a.waktu_akses) : '-'}</td></tr>`; }).join("")}</tbody></table>`);
+      }
+    }
+
+    function renderDosenTabPenugasan(container, kls) {
+      const tugasList = appState.db.Tugas.filter(t => t.kelas_id === kls.id);
+      const subs = appState.db.PengumpulanTugas.filter(s => s.kelas_id === kls.id);
+      container.innerHTML = `
+        <div class="panel-card">
+          <div class="section-header"><h3 class="section-title">Daftar Penugasan Kelas</h3><button type="button" class="btn btn-emerald btn-sm" onclick="openTugasModal('${kls.id}', '')">+ BUAT BARU</button></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Judul Tugas</th><th>Batas Waktu</th><th>Izinkan Terlambat</th><th>Pengumpul</th><th>Aksi</th></tr></thead>
+              <tbody>
+                ${tugasList.length === 0 ? `<tr><td colspan="5">Belum ada penugasan.</td></tr>` :
+                  tugasList.map(tg => {
+                    const countSub = subs.filter(s => s.tugas_id === tg.id).length;
+                    return `<tr><td><strong>${esc(tg.judul)}</strong></td><td>${esc(tg.tgl_deadline)} ${esc(tg.jam_deadline)}</td><td><span class="badge ${tg.izinkan_terlambat === 'Ya' ? 'badge-amber' : 'badge-blue'}">${esc(tg.izinkan_terlambat || "Tidak")}</span></td><td>${countSub} Mahasiswa</td><td style="white-space:nowrap;"><button type="button" class="btn btn-primary btn-sm" onclick="openPenilaianTugasModal('${tg.id}')">Periksa &amp; Nilai</button> <button type="button" class="btn btn-emerald btn-sm" onclick="openTugasModal('${kls.id}', '${tg.topik_id || ""}', '${tg.id}')">Ubah</button> <button type="button" class="btn btn-red btn-sm" onclick="confirmDeleteRecord('Tugas', '${tg.id}')">Hapus</button></td></tr>`;
+                  }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openTugasModal(kelasId, topikId = "", tugasId = "") {
+      const existing = tugasId ? appState.db.Tugas.find(t => t.id === tugasId) : {};
+      openModal(tugasId ? "Ubah Penugasan" : "Buat Penugasan Baru", `
+        <form onsubmit="saveTugasForm(event, '${kelasId}', '${topikId || existing.topik_id || ""}', '${tugasId}')">
+          <div class="form-group"><label class="form-label">Nama Tugas / Judul *</label><input type="text" id="tgsJudul" class="form-control" value="${esc(existing.judul || "")}" required /></div>
+          <div class="form-group"><label class="form-label">Deskripsi Tugas</label>${renderRichEditor("tgsDeskripsi", existing.deskripsi || "")}</div>
+          <div class="form-group"><label class="form-label">Lampiran Dokumen Soal (Opsional)</label><input type="file" id="tgsFile" class="form-control" /></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Tanggal Akhir Pengumpulan *</label><input type="date" id="tgsTgl" class="form-control" value="${esc(existing.tgl_deadline || "")}" required /></div>
+            <div class="form-group"><label class="form-label">Jam Akhir Pengumpulan *</label><input type="time" id="tgsJam" class="form-control" value="${esc(existing.jam_deadline || "23:59")}" required /></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Izinkan pengumpulan setelah lewat waktu? (Jika Ya, ditandai TERLAMBAT)</label>
+            <div style="display:flex;gap:16px;">
+              <label><input type="radio" name="tgsLate" value="Ya" ${existing.izinkan_terlambat === 'Ya' ? 'checked' : ''} /> Ya</label>
+              <label><input type="radio" name="tgsLate" value="Tidak" ${existing.izinkan_terlambat !== 'Ya' ? 'checked' : ''} /> Tidak</label>
+            </div>
+          </div>
+          <button type="submit" id="btnSaveTugas" class="btn btn-primary btn-block">SIMPAN PENUGASAN</button>
+        </form>
+      `);
+    }
+
+    async function saveTugasForm(e, kelasId, topikId, tugasId) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSaveTugas");
+      btn.disabled = true; btn.textContent = "Menyimpan...";
+      const existing = tugasId ? appState.db.Tugas.find(t => t.id === tugasId) : {};
+      let fileUrl = existing.file_url || "", fileName = existing.file_name || "";
+      const fInput = document.getElementById("tgsFile");
+      if (fInput && fInput.files && fInput.files[0]) { const up = await uploadBrowserFile(fInput.files[0]); if (up) { fileUrl = up.file_url; fileName = up.file_name; } }
+      const rec = {
+        id: tugasId || "", kelas_id: kelasId, topik_id: topikId,
+        judul: document.getElementById("tgsJudul").value.trim(),
+        deskripsi: document.getElementById("tgsDeskripsi").innerHTML,
+        file_url: fileUrl, file_name: fileName,
+        tgl_deadline: document.getElementById("tgsTgl").value,
+        jam_deadline: document.getElementById("tgsJam").value,
+        izinkan_terlambat: document.querySelector('input[name="tgsLate"]:checked').value,
+        created_at: existing.created_at || new Date().toLocaleDateString("id-ID")
+      };
+      const res = await apiCall({ action: "saveRecord", sheet: "Tugas", record: rec });
+      btn.disabled = false; btn.textContent = "SIMPAN PENUGASAN";
+      if (res.status === "success") { closeModal(); showToast("Penugasan berhasil disimpan."); await syncDatabase(); }
+    }
+
+    function openPenilaianTugasModal(tugasId) {
+      const tg = appState.db.Tugas.find(t => t.id === tugasId);
+      const subs = appState.db.PengumpulanTugas.filter(s => s.tugas_id === tugasId);
+      openModal(`Pengumpulan & Nilai: ${tg.judul}`, `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mahasiswa</th><th>File / Jawaban</th><th>Waktu &amp; Status</th><th>Nilai</th><th>Aksi</th></tr></thead>
+            <tbody>
+              ${subs.length === 0 ? `<tr><td colspan="5">Belum ada mahasiswa yang mengumpulkan tugas.</td></tr>` :
+                subs.map(s => `<tr><td><strong>${esc(s.mhs_nama)}</strong><br><small>${esc(s.mhs_nim)}</small></td><td>${s.file_url ? `<a href="${esc(s.file_url)}" target="_blank" class="badge badge-blue">&#128206; ${esc(s.file_name || "File Tugas")}</a><br>` : ""}<div style="font-size:12px;">${s.jawaban_teks || ""}</div></td><td><small>${esc(s.waktu_kumpul)}</small><br><span class="badge ${s.status_kumpul === 'TERLAMBAT' ? 'badge-red' : 'badge-green'}">${esc(s.status_kumpul)}</span></td><td><input type="number" id="nilaiSub_${s.id}" class="form-control" style="width:75px;" min="0" max="100" value="${esc(s.nilai)}" /></td><td><button type="button" class="btn btn-primary btn-sm" onclick="saveNilaiSub('${s.id}')">Simpan</button></td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `);
+    }
+
+    async function saveNilaiSub(subId) {
+      const sub = appState.db.PengumpulanTugas.find(s => s.id === subId);
+      const val = document.getElementById("nilaiSub_" + subId).value;
+      const res = await apiCall({ action: "saveRecord", sheet: "PengumpulanTugas", record: Object.assign({}, sub, { nilai: val }) });
+      if (res.status === "success") { showToast("Nilai berhasil disimpan."); await syncDatabase(true); }
+    }
+
+    function renderDosenTabRekapPresensi(container, kls) {
+      const enrolled = appState.db.Enrollment.filter(e => e.kelas_id === kls.id);
+      const topiks = appState.db.Topik.filter(t => t.kelas_id === kls.id);
+      const pres = appState.db.Presensi.filter(p => p.kelas_id === kls.id);
+      container.innerHTML = `
+        <div class="panel-card">
+          <div class="section-header"><h3 class="section-title">Rekapitulasi Presensi Kelas</h3><button type="button" class="btn btn-primary btn-sm no-print" onclick="window.print()">&#128424; Cetak Rekap</button></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>NIM</th><th>Nama Mahasiswa</th><th>Hadir</th><th>Sakit</th><th>Izin</th><th>Alpa</th><th>Total Pertemuan</th></tr></thead>
+              <tbody>
+                ${enrolled.map(e => {
+                  const myP = pres.filter(p => p.mhs_id === e.mhs_id);
+                  return `<tr><td>${esc(e.mhs_nim)}</td><td><strong>${esc(e.mhs_nama)}</strong></td><td>${myP.filter(x => x.status === 'Hadir').length}</td><td>${myP.filter(x => x.status === 'Sakit').length}</td><td>${myP.filter(x => x.status === 'Izin').length}</td><td>${myP.filter(x => x.status === 'Alpa').length}</td><td>${topiks.length}</td></tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDosenTabAgenda(container, kls) {
+      const topiks = appState.db.Topik.filter(t => t.kelas_id === kls.id).sort((a, b) => Number(a.urutan) - Number(b.urutan));
+      container.innerHTML = `
+        <div class="panel-card">
+          <div class="section-header"><h3 class="section-title">Agenda Mengajar (Realisasi Tanggal Pertemuan)</h3></div>
+          <form onsubmit="submitUpdateAgenda(event, '${kls.id}')">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>No</th><th>Judul Topik Perkuliahan</th><th>Jadwal Rencana</th><th>Tanggal Realisasi Mengajar</th></tr></thead>
+                <tbody>
+                  ${topiks.length === 0 ? `<tr><td colspan="4">Belum ada topik perkuliahan.</td></tr>` :
+                    topiks.map((t, i) => `<tr><td>${i + 1}</td><td><strong>${esc(t.judul)}</strong></td><td>${t.dijadwalkan === 'Ya' ? esc(t.tgl_mulai + ' ' + t.jam_mulai) : 'Tidak dijadwalkan'}</td><td><input type="date" class="form-control agenda-date-input" data-topik-id="${t.id}" value="${esc(t.tgl_realisasi || t.tgl_mulai || "")}" style="max-width:180px;" /></td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+            ${topiks.length > 0 ? `<button type="submit" class="btn btn-primary" style="margin-top:14px;">PERBAHARUI</button>` : ""}
+          </form>
+        </div>
+      `;
+    }
+
+    async function submitUpdateAgenda(e, kelasId) {
+      e.preventDefault();
+      const updates = Array.from(document.querySelectorAll(".agenda-date-input")).map(inp => ({ id: inp.getAttribute("data-topik-id"), tgl_realisasi: inp.value }));
+      const res = await apiCall({ action: "updateAgenda", updates });
+      if (res.status === "success") { showToast("Agenda mengajar berhasil diperbaharui."); await syncDatabase(); }
+    }
+
+    function renderDosenCbtView(c) {
+      const sub = appState.cbtSubMenu;
+      const uid = appState.user.id;
+      if (appState.selectedPaketId) { renderPaketSoalDetail(c, appState.selectedPaketId); return; }
+      if (appState.selectedUjianId) { renderKelasUjianDetail(c, appState.selectedUjianId); return; }
+
+      if (sub === "bank_soal" || sub === "arsip_bank") {
+        const isArsip = sub === "arsip_bank";
+        const pakets = appState.db.PaketSoal.filter(p => p.dosen_id === uid && (isArsip ? p.status_arsip === "Ya" : p.status_arsip !== "Ya"));
+        c.innerHTML = `
+          <div style="margin-top:-32px;">
+            <div class="panel-card">
+              <div class="section-header"><h2 class="section-title">${isArsip ? "Arsip Bank Soal" : "Daftar Paket Soal Ujian (Bank Soal)"}</h2>${!isArsip ? `<button type="button" class="btn btn-emerald" onclick="openPaketSoalModal()">+ BARU</button>` : ""}</div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>No</th><th>Judul Paket</th><th>PG</th><th>Essai</th><th>Waktu</th><th>Daftar Pertanyaan</th><th>Aksi</th></tr></thead>
+                  <tbody>
+                    ${pakets.length === 0 ? `<tr><td colspan="7">Belum ada paket soal.</td></tr>` :
+                      pakets.map((p, idx) => {
+                        const soals = appState.db.Soal.filter(s => s.paket_id === p.id);
+                        return `<tr><td>${idx + 1}</td><td><strong>${esc(p.judul)}</strong></td><td>${soals.filter(s => s.jenis === "PG").length}</td><td>${soals.filter(s => s.jenis === "ESSAI").length}</td><td>${esc(p.waktu_menit)} menit</td><td><button type="button" class="btn btn-primary btn-sm" onclick="appState.selectedPaketId='${p.id}';renderCurrentView();">SELENGKAPNYA</button></td><td style="white-space:nowrap;"><button type="button" class="btn btn-emerald btn-sm" onclick="openPaketSoalModal('${p.id}')">UBAH</button> <button type="button" class="btn btn-amber btn-sm" onclick="toggleArsipPaket('${p.id}')">${isArsip ? 'AKTIFKAN' : 'ARSIPKAN'}</button> <button type="button" class="btn btn-red btn-sm" onclick="confirmDeleteRecord('PaketSoal', '${p.id}')">HAPUS</button></td></tr>`;
+                      }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const isArsipUjian = sub === "arsip_ujian";
+      const ujians = appState.db.KelasUjian.filter(u => u.dosen_id === uid && (isArsipUjian ? u.status_arsip === "Ya" : u.status_arsip !== "Ya"));
+      c.innerHTML = `
+        <div style="margin-top:-32px;">
+          <div class="panel-card">
+            <div class="section-header"><h2 class="section-title">${isArsipUjian ? "Arsip Kelas Ujian" : "Daftar Kelas Ujian CBT"}</h2>${!isArsipUjian ? `<button type="button" class="btn btn-emerald" onclick="openKelasUjianModal()">+ BARU</button>` : ""}</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Nama Kelas</th><th>Deskripsi</th><th>Kode Ujian</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody>
+                  ${ujians.length === 0 ? `<tr><td colspan="5">Belum ada kelas ujian.</td></tr>` :
+                    ujians.map(u => `<tr><td><strong>${esc(u.nama_kelas)}</strong></td><td>${esc(u.deskripsi || "-")}</td><td><strong style="color:var(--blue-700);">${esc(u.kode_ujian)}</strong></td><td><span class="badge ${u.status_ujian === 'Mulai' ? 'badge-green' : 'badge-amber'}">${u.status_ujian === 'Mulai' ? 'Dibuka' : 'Tertutup'}</span></td><td style="white-space:nowrap;"><button type="button" class="btn btn-emerald btn-sm" onclick="openKelasUjianModal('${u.id}')">UBAH</button> <button type="button" class="btn btn-amber btn-sm" onclick="toggleArsipUjian('${u.id}')">${isArsipUjian ? 'AKTIFKAN' : 'ARSIPKAN'}</button> <button type="button" class="btn btn-primary btn-sm" onclick="appState.selectedUjianId='${u.id}';renderCurrentView();">DETAIL</button> <button type="button" class="btn btn-red btn-sm" onclick="confirmDeleteRecord('KelasUjian', '${u.id}')">HAPUS</button></td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPaketSoalModal(id = "") {
+      const ex = id ? appState.db.PaketSoal.find(p => p.id === id) : {};
+      openModal(id ? "Ubah Paket Soal" : "Tambah Paket Soal", `
+        <form onsubmit="savePaketSoal(event, '${id}')">
+          <div class="form-group"><label class="form-label">Nama Paket Soal *</label><input type="text" id="pktJudul" class="form-control" value="${esc(ex.judul || "")}" required /></div>
+          <div class="form-group"><label class="form-label">Deskripsi (Opsional)</label><input type="text" id="pktDesc" class="form-control" value="${esc(ex.deskripsi || "")}" /></div>
+          <div class="grid-3">
+            <div class="form-group"><label class="form-label">Waktu Mengerjakan (Menit) *</label><input type="number" id="pktWaktu" class="form-control" value="${esc(ex.waktu_menit || "60")}" required /></div>
+            <div class="form-group"><label class="form-label">Bobot Pilihan Ganda (%)</label><input type="number" id="pktBobotPg" class="form-control" value="${esc(ex.bobot_pg || "100")}" /></div>
+            <div class="form-group"><label class="form-label">Bobot Essai (%)</label><input type="number" id="pktBobotEs" class="form-control" value="${esc(ex.bobot_esai || "0")}" /></div>
+          </div>
+          <button type="submit" class="btn btn-emerald btn-block">SIMPAN PAKET SOAL</button>
+        </form>
+      `);
+    }
+
+    async function savePaketSoal(e, id) {
+      e.preventDefault();
+      const ex = id ? appState.db.PaketSoal.find(p => p.id === id) : {};
+      const rec = {
+        id: id || "", dosen_id: appState.user.id,
+        judul: document.getElementById("pktJudul").value.trim(),
+        deskripsi: document.getElementById("pktDesc").value.trim(),
+        waktu_menit: document.getElementById("pktWaktu").value,
+        bobot_pg: document.getElementById("pktBobotPg").value,
+        bobot_esai: document.getElementById("pktBobotEs").value,
+        status_arsip: ex.status_arsip || "Tidak",
+        created_at: ex.created_at || new Date().toLocaleDateString("id-ID")
+      };
+      const res = await apiCall({ action: "saveRecord", sheet: "PaketSoal", record: rec });
+      if (res.status === "success") { closeModal(); showToast("Paket soal disimpan."); await syncDatabase(); }
+    }
+
+    async function toggleArsipPaket(id) {
+      const p = appState.db.PaketSoal.find(x => x.id === id);
+      const next = p.status_arsip === "Ya" ? "Tidak" : "Ya";
+      const res = await apiCall({ action: "saveRecord", sheet: "PaketSoal", record: Object.assign({}, p, { status_arsip: next }) });
+      if (res.status === "success") { showToast("Status arsip paket soal diubah."); await syncDatabase(); }
+    }
+
+    function renderPaketSoalDetail(c, paketId) {
+      const pkt = appState.db.PaketSoal.find(p => p.id === paketId);
+      const soals = appState.db.Soal.filter(s => s.paket_id === paketId);
+      c.innerHTML = `
+        <div style="margin-top:-32px;">
+          <div class="panel-card">
+            <div class="section-header">
+              <div><h2 class="section-title">Daftar Pertanyaan: ${esc(pkt.judul)}</h2><small style="color:var(--slate-500);">Waktu: ${esc(pkt.waktu_menit)} menit &bull; Bobot PG ${esc(pkt.bobot_pg)}% / Essai ${esc(pkt.bobot_esai)}%</small></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openSoalSatuanModal('${paketId}')">+ Tambah Soal</button>
+                <button type="button" class="btn btn-emerald btn-sm" onclick="openImportSoalExcelModal('${paketId}')">++ Import Excel</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="appState.selectedPaketId=null;renderCurrentView();">&larr; Kembali</button>
+              </div>
+            </div>
+            ${soals.length === 0 ? `<p style="color:var(--slate-500);font-size:13px;">Belum ada soal.</p>` :
+              soals.map((s, idx) => `
+                <div style="border:1px solid var(--slate-200);border-radius:8px;padding:12px;margin-bottom:10px;">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                    <div>
+                      <span class="badge ${s.jenis === 'PG' ? 'badge-blue' : 'badge-amber'}">${s.jenis}</span> <strong style="margin-left:6px;">Soal ${idx + 1}:</strong>
+                      <div style="margin-top:4px;font-size:13.5px;">${s.pertanyaan}</div>
+                      ${s.jenis === "PG" ? `<div style="font-size:12.5px;margin-top:6px;">A. ${esc(s.opsi_a)} | B. ${esc(s.opsi_b)} | C. ${esc(s.opsi_c)} | D. ${esc(s.opsi_d)} | E. ${esc(s.opsi_e)}<br><strong style="color:var(--emerald-600);">Kunci: ${esc(s.kunci)}</strong></div>` : `<div style="font-size:12px;color:var(--amber-600);margin-top:4px;">Bobot Essai: ${esc(s.bobot_esai)}</div>`}
+                    </div>
+                    <div style="white-space:nowrap;"><button type="button" class="btn btn-primary btn-sm" onclick="openSoalSatuanModal('${paketId}', '${s.id}')">Edit</button> <button type="button" class="btn btn-red btn-sm" onclick="confirmDeleteRecord('Soal', '${s.id}')">Hapus</button></div>
+                  </div>
+                </div>
+              `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function openSoalSatuanModal(paketId, soalId = "") {
+      const ex = soalId ? appState.db.Soal.find(s => s.id === soalId) : {};
+      openModal(soalId ? "Edit Soal Ujian" : "Buat Soal Ujian", `
+        <form onsubmit="saveSoalSatuan(event, '${paketId}', '${soalId}')">
+          <div class="form-group"><label class="form-label">Pertanyaan *</label>${renderRichEditor("soalTanya", ex.pertanyaan || "")}</div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Pilihan A</label><input type="text" id="optA" class="form-control" value="${esc(ex.opsi_a || "")}" /></div>
+            <div class="form-group"><label class="form-label">Pilihan B</label><input type="text" id="optB" class="form-control" value="${esc(ex.opsi_b || "")}" /></div>
+            <div class="form-group"><label class="form-label">Pilihan C</label><input type="text" id="optC" class="form-control" value="${esc(ex.opsi_c || "")}" /></div>
+            <div class="form-group"><label class="form-label">Pilihan D</label><input type="text" id="optD" class="form-control" value="${esc(ex.opsi_d || "")}" /></div>
+            <div class="form-group"><label class="form-label">Pilihan E</label><input type="text" id="optE" class="form-control" value="${esc(ex.opsi_e || "")}" /></div>
+            <div class="form-group"><label class="form-label">Bobot Essai (Kosongkan jika PG)</label><input type="number" id="soalBobotEs" class="form-control" value="${esc(ex.bobot_esai || "")}" /></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kunci Jawaban (Pilih jika PG)</label>
+            <div style="display:flex;gap:14px;">
+              ${["A", "B", "C", "D", "E"].map(k => `<label><input type="radio" name="soalKunci" value="${k}" ${ex.kunci === k ? "checked" : ""} /> ${k}</label>`).join("")}
+              <label><input type="radio" name="soalKunci" value="" ${!ex.kunci ? "checked" : ""} /> Kosong (Essai)</label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">SIMPAN SOAL</button>
+        </form>
+      `);
+    }
+
+    async function saveSoalSatuan(e, paketId, soalId) {
+      e.preventDefault();
+      const bobotEs = document.getElementById("soalBobotEs").value.trim();
+      const kunci = document.querySelector('input[name="soalKunci"]:checked').value;
+      const jenis = bobotEs !== "" && !kunci ? "ESSAI" : "PG";
+      const rec = {
+        id: soalId || "", paket_id: paketId, jenis: jenis,
+        pertanyaan: document.getElementById("soalTanya").innerHTML,
+        opsi_a: document.getElementById("optA").value.trim(), opsi_b: document.getElementById("optB").value.trim(),
+        opsi_c: document.getElementById("optC").value.trim(), opsi_d: document.getElementById("optD").value.trim(),
+        opsi_e: document.getElementById("optE").value.trim(),
+        kunci: jenis === "PG" ? kunci : "", bobot_esai: jenis === "ESSAI" ? bobotEs : ""
+      };
+      const res = await apiCall({ action: "saveRecord", sheet: "Soal", record: rec });
+      if (res.status === "success") { closeModal(); showToast("Soal berhasil disimpan."); await syncDatabase(); }
+    }
+
+    function openImportSoalExcelModal(paketId) {
+      openModal("Import Banyak Soal via File Excel (++ )", `
+        <div style="margin-bottom:14px;">
+          <p style="font-size:13px;color:var(--slate-600);margin-bottom:8px;">1. Unduh template Excel terlebih dahulu lalu isi daftar soal.</p>
+          <button type="button" class="btn btn-emerald btn-sm" onclick="downloadTemplateSoalExcel()">&#128229; Download Template Soal (.xlsx)</button>
+        </div>
+        <form onsubmit="processImportSoalExcel(event, '${paketId}')">
+          <div class="form-group"><label class="form-label">2. Pilih File Excel Template yang Sudah Diisi *</label><input type="file" id="excelSoalFile" class="form-control" accept=".xlsx,.xls" required /></div>
+          <button type="submit" class="btn btn-primary btn-block">IMPORT SOAL SEKARANG</button>
+        </form>
+      `);
+    }
+
+    function downloadTemplateSoalExcel() {
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet([
+        ["jenis", "pertanyaan", "opsi_a", "opsi_b", "opsi_c", "opsi_d", "opsi_e", "kunci", "bobot_esai"],
+        ["PG", "Rukun Islam yang pertama adalah...", "Syahadat", "Shalat", "Zakat", "Puasa", "Haji", "A", ""],
+        ["ESSAI", "Jelaskan hikmah ibadah puasa dalam pembentukan karakter mahasiswa!", "", "", "", "", "", "", "20"]
+      ]);
+      XLSX.utils.book_append_sheet(wb, ws, "Template_Soal");
+      XLSX.writeFile(wb, "Template_Soal_CBT_STIT_Global_Nusantara.xlsx");
+    }
+
+    async function processImportSoalExcel(e, paketId) {
+      e.preventDefault();
+      const file = document.getElementById("excelSoalFile").files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(evt) {
+        const wb = XLSX.read(evt.target.result, { type: "binary" });
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+        const records = rows.map(r => ({
+          paket_id: paketId, jenis: String(r.jenis || "PG").toUpperCase(), pertanyaan: String(r.pertanyaan || ""),
+          opsi_a: String(r.opsi_a || ""), opsi_b: String(r.opsi_b || ""), opsi_c: String(r.opsi_c || ""),
+          opsi_d: String(r.opsi_d || ""), opsi_e: String(r.opsi_e || ""),
+          kunci: String(r.kunci || "").toUpperCase(), bobot_esai: String(r.bobot_esai || "")
+        }));
+        const res = await apiCall({ action: "bulkSaveRecords", sheet: "Soal", records });
+        if (res.status === "success") { closeModal(); showToast(`${records.length} soal berhasil diimport!`); await syncDatabase(); }
+      };
+      reader.readAsBinaryString(file);
+    }
+
+    function openKelasUjianModal(id = "") {
+      const ex = id ? appState.db.KelasUjian.find(u => u.id === id) : {};
+      const pakets = appState.db.PaketSoal.filter(p => p.dosen_id === appState.user.id);
+      const randomKode = ex.kode_ujian || ("CK" + Math.floor(1000 + Math.random() * 8999) + "XM");
+      openModal(id ? "Ubah Kelas Ujian" : "Buat Kelas Ujian", `
+        <form onsubmit="saveKelasUjian(event, '${id}', '${randomKode}')">
+          <div class="form-group"><label class="form-label">Nama Kelas Ujian *</label><input type="text" id="ujNama" class="form-control" value="${esc(ex.nama_kelas || "")}" required /></div>
+          <div class="form-group"><label class="form-label">Deskripsi Pendek</label><input type="text" id="ujDesc" class="form-control" value="${esc(ex.deskripsi || "")}" /></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Pilih Paket Soal *</label><select id="ujPaket" class="form-control" required>${pakets.map(p => `<option value="${p.id}" ${ex.paket_id === p.id ? "selected" : ""}>${esc(p.judul)}</option>`).join("")}</select></div>
+            <div class="form-group"><label class="form-label">Jumlah Soal PG Ditampilkan</label><input type="number" id="ujJmlPg" class="form-control" value="${esc(ex.jml_pg_tampil || "")}" /></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tampilkan hasil di Mahasiswa?</label>
+            <div style="display:flex;gap:16px;">
+              <label><input type="radio" name="ujShowRes" value="Ya" ${ex.tampilkan_hasil === 'Ya' ? 'checked' : ''} /> Ya</label>
+              <label><input type="radio" name="ujShowRes" value="Tidak" ${ex.tampilkan_hasil !== 'Ya' ? 'checked' : ''} /> Tidak</label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">SIMPAN KELAS UJIAN</button>
+        </form>
+      `);
+    }
+
+    async function saveKelasUjian(e, id, defaultKode) {
+      e.preventDefault();
+      const ex = id ? appState.db.KelasUjian.find(u => u.id === id) : {};
+      const rec = {
+        id: id || "", dosen_id: appState.user.id, paket_id: document.getElementById("ujPaket").value,
+        kode_ujian: ex.kode_ujian || defaultKode, nama_kelas: document.getElementById("ujNama").value.trim(),
+        deskripsi: document.getElementById("ujDesc").value.trim(), jml_pg_tampil: document.getElementById("ujJmlPg").value,
+        tampilkan_hasil: document.querySelector('input[name="ujShowRes"]:checked').value,
+        status_ujian: ex.status_ujian || "Tutup", status_arsip: ex.status_arsip || "Tidak",
+        created_at: ex.created_at || new Date().toLocaleDateString("id-ID")
+      };
+      const res = await apiCall({ action: "saveRecord", sheet: "KelasUjian", record: rec });
+      if (res.status === "success") { closeModal(); showToast("Kelas ujian berhasil disimpan."); await syncDatabase(); }
+    }
+
+    async function toggleArsipUjian(id) {
+      const u = appState.db.KelasUjian.find(x => x.id === id);
+      const next = u.status_arsip === "Ya" ? "Tidak" : "Ya";
+      const res = await apiCall({ action: "saveRecord", sheet: "KelasUjian", record: Object.assign({}, u, { status_arsip: next }) });
+      if (res.status === "success") { showToast("Status arsip kelas ujian diubah."); await syncDatabase(); }
+    }
+
+    function renderKelasUjianDetail(c, ujianId) {
+      const uj = appState.db.KelasUjian.find(u => u.id === ujianId);
+      const pkt = appState.db.PaketSoal.find(p => p.id === uj.paket_id) || {};
+      const hasils = appState.db.HasilUjian.filter(h => h.ujian_id === ujianId);
+      const isStarted = uj.status_ujian === "Mulai";
+      c.innerHTML = `
+        <div style="margin-top:-32px;">
+          <div class="dosen-class-hero">
+            <div class="krs-giant-row">
+              <span class="krs-giant-code">${esc(uj.kode_ujian)}</span>
+              <button type="button" class="btn btn-emerald btn-sm btn-pill" onclick="copyText('${esc(uj.kode_ujian)}')">&#128203; Salin Kode Ujian</button>
+              <button type="button" class="btn btn-outline btn-sm btn-pill" onclick="appState.selectedUjianId=null;renderCurrentView();">&larr; Kembali</button>
+            </div>
+            <div style="text-align:center;margin-bottom:14px;">
+              <div><strong>${esc(uj.nama_kelas)}</strong> &bull; Paket Soal: ${esc(pkt.judul || "-")}</div>
+              <p style="font-size:13px;color:var(--slate-600);margin:8px 0;">${isStarted ? "Waktu ujian sedang <strong>BERLANGSUNG</strong>." : "Paket soal dalam kelas ini <strong>masih tertutup</strong> sehingga Mahasiswa belum bisa mengerjakannya."}</p>
+              <button type="button" class="btn ${isStarted ? 'btn-red' : 'btn-emerald'} btn-pill" onclick="toggleWaktuUjian('${uj.id}')">${isStarted ? "TUTUP WAKTU PENGERJAAN" : "MULAI WAKTU PENGERJAAN"}</button>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="section-header"><h3 class="section-title">Hasil Pengerjaan Mahasiswa (${hasils.length})</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>NIM</th><th>Nama Mahasiswa</th><th>Skor PG</th><th>Skor Essai</th><th>Nilai Akhir</th><th>Waktu Selesai</th></tr></thead>
+                <tbody>${hasils.length === 0 ? `<tr><td colspan="6">Belum ada mahasiswa yang menyelesaikan ujian.</td></tr>` : hasils.map(h => `<tr><td>${esc(h.mhs_nim)}</td><td><strong>${esc(h.mhs_nama)}</strong></td><td>${esc(h.skor_pg)}</td><td>${esc(h.skor_esai || "0")}</td><td><span class="badge badge-green">${esc(h.nilai_akhir)}</span></td><td>${esc(h.waktu_selesai)}</td></tr>`).join("")}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function toggleWaktuUjian(ujianId) {
+      const uj = appState.db.KelasUjian.find(u => u.id === ujianId);
+      const next = uj.status_ujian === "Mulai" ? "Tutup" : "Mulai";
+      const res = await apiCall({ action: "saveRecord", sheet: "KelasUjian", record: Object.assign({}, uj, { status_ujian: next }) });
+      if (res.status === "success") { showToast(next === "Mulai" ? "Waktu pengerjaan ujian DIMULAI!" : "Waktu pengerjaan ujian DITUTUP."); await syncDatabase(); }
+    }
+
+    // =========================================================================
+    // ROLE 3: MAHASISWA
+    // =========================================================================
+    function renderMahasiswaView(c) {
+      const m = appState.activeMenu;
+      const uid = appState.user.id;
+      const myEnroll = appState.db.Enrollment.filter(e => e.mhs_id === uid);
+      const myKelas = myEnroll.map(e => { const k = appState.db.Kelas.find(x => x.id === e.kelas_id); return k ? Object.assign({}, k, { enroll_status: e.status }) : null; }).filter(Boolean);
+
+      if (m === "beranda") {
+        const myKelasIds = myKelas.map(k => k.id);
+        const myTugas = appState.db.Tugas.filter(t => myKelasIds.includes(t.kelas_id));
+        c.innerHTML = `
+          <div class="quick-actions-grid">
+            <div class="quick-card" onclick="navigateTo('matkul_mhs')"><div class="quick-icon">&#128218;</div><div class="quick-title">Mata Kuliah</div></div>
+            <div class="quick-card accent-red" onclick="openGabungMatkulModal()"><div class="quick-icon">&#10133;</div><div class="quick-title">Gabung Matkul</div></div>
+            <div class="quick-card" onclick="navigateTo('ujian_mhs')"><div class="quick-icon">&#128187;</div><div class="quick-title">Ujian Online</div></div>
+            <div class="quick-card accent-red" onclick="openGabungUjianModal()"><div class="quick-icon">&#128273;</div><div class="quick-title">Gabung Ujian</div></div>
+          </div>
+          ${renderPengumumanSection()}
+          <div class="section-header"><h2 class="section-title">Daftar Tugas</h2></div>
+          <div class="grid-3" style="margin-bottom:22px;">
+            ${myTugas.length === 0 ? `<div class="panel-card" style="grid-column:1/-1;color:var(--slate-500);">Belum ada tugas pada mata kuliah Anda.</div>` :
+              myTugas.slice(0, 6).map(tg => {
+                const kls = myKelas.find(k => k.id === tg.kelas_id) || {};
+                const sub = appState.db.PengumpulanTugas.find(s => s.tugas_id === tg.id && s.mhs_id === uid);
+                return `
+                  <div class="panel-card" style="margin-bottom:0;border-left:4px solid var(--red-600);">
+                    <div style="font-weight:800;font-size:14px;">${esc(tg.judul)}</div>
+                    <div style="font-size:12px;color:var(--slate-600);margin:4px 0;"><div>&#128214; ${esc(kls.nama_mk || "-")}</div><div>&#128100; ${esc(kls.dosen_nama || "-")}</div><div style="color:var(--red-600);">&#9200; sampai ${esc(tg.tgl_deadline)} ${esc(tg.jam_deadline)}</div></div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;"><span class="badge ${sub ? 'badge-green' : 'badge-amber'}">${sub ? esc(sub.status_kumpul) : 'Belum Dikumpulkan'}</span><button type="button" class="btn btn-primary btn-sm" onclick="openUploadTugasModal('${tg.id}')">LIHAT</button></div>
+                  </div>
+                `;
+              }).join("")}
+          </div>
+          <div class="section-header"><h2 class="section-title">Mata Kuliah yang Diikuti</h2></div>
+          <div class="grid-3">
+            ${myKelas.length === 0 ? `<div class="panel-card" style="grid-column:1/-1;color:var(--slate-500);">Anda belum bergabung ke mata kuliah. Klik <strong>Gabung Matkul</strong> dan masukkan Kode Unik dari Dosen.</div>` :
+              myKelas.map(k => `
+                <div class="course-card" onclick="enterMhsClass('${k.id}')">
+                  <div class="course-cover" ${k.sampul ? `style="background-image:linear-gradient(to top,rgba(23,37,84,0.9),rgba(29,78,216,0.3)),url('${esc(k.sampul)}');background-size:cover;"` : ""}><span class="course-cover-badge">${esc(k.kode)}</span><div style="font-weight:800;font-size:14px;">${esc(k.nama_mk)}</div></div>
+                  <div class="course-body"><span>&#128100; ${esc(k.dosen_nama)}</span><span class="badge ${k.enroll_status === 'Diblokir' ? 'badge-red' : 'badge-green'}">${k.enroll_status === 'Diblokir' ? 'Diblokir' : 'Masuk Kelas'}</span></div>
+                </div>
+              `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (m === "matkul_mhs") {
+        c.innerHTML = `
+          <div style="margin-top:-32px;">
+            <div class="panel-card">
+              <div class="section-header"><h2 class="section-title">Daftar Mata Kuliah</h2><button type="button" class="btn btn-emerald" onclick="openGabungMatkulModal()">+ GABUNG</button></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>No.</th><th>Nama Mata Kuliah</th><th>Dosen Pengampu</th><th>Kode</th><th>Status</th><th>Aksi</th></tr></thead>
+                  <tbody>${myKelas.length === 0 ? `<tr><td colspan="6">Belum ada mata kuliah yang diikuti.</td></tr>` : myKelas.map((k, idx) => `<tr><td>${idx + 1}</td><td><strong style="color:var(--blue-800);">${esc(k.nama_mk)}</strong></td><td>${esc(k.dosen_nama)}</td><td><code>${esc(k.kode)}</code></td><td><span class="badge ${k.enroll_status === 'Diblokir' ? 'badge-red' : 'badge-green'}">${esc(k.enroll_status)}</span></td><td><button type="button" class="btn btn-primary btn-sm" onclick="enterMhsClass('${k.id}')">MASUK KELAS</button></td></tr>`).join("")}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (m === "ruang_mhs") { renderMahasiswaClassroom(c); return; }
+
+      if (m === "ujian_mhs") {
+        const myHasils = appState.db.HasilUjian.filter(h => h.mhs_id === uid);
+        c.innerHTML = `
+          <div style="margin-top:-32px;">
+            <div class="panel-card">
+              <div class="section-header"><h2 class="section-title">Daftar Kelas Ujian Online (CBT)</h2><button type="button" class="btn btn-emerald" onclick="openGabungUjianModal()">+ GABUNG KELAS UJIAN</button></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Nama Ujian</th><th>Kode</th><th>Nilai</th><th>Waktu Selesai</th></tr></thead>
+                  <tbody>${myHasils.length === 0 ? `<tr><td colspan="4">Belum ada riwayat ujian.</td></tr>` : myHasils.map(h => { const uj = appState.db.KelasUjian.find(u => u.id === h.ujian_id) || {}; return `<tr><td><strong>${esc(uj.nama_kelas || "-")}</strong></td><td><code>${esc(uj.kode_ujian || "-")}</code></td><td>${uj.tampilkan_hasil === 'Ya' ? `<span class="badge badge-green">${esc(h.nilai_akhir)}</span>` : `<span class="badge badge-blue">Tersimpan</span>`}</td><td>${esc(h.waktu_selesai)}</td></tr>`; }).join("")}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function openGabungMatkulModal() {
+      openModal("Gabung Mata Kuliah", `
+        <form onsubmit="submitGabungMatkul(event)">
+          <div class="form-group"><label class="form-label">Masukkan Kode Unik Mata Kuliah dari Dosen *</label><input type="text" id="joinKodeMk" class="form-control" placeholder="Contoh: GU28560DC" style="text-transform:uppercase;font-weight:800;letter-spacing:1px;" required /></div>
+          <div style="display:flex;gap:8px;"><button type="submit" class="btn btn-emerald">GABUNG</button><button type="button" class="btn btn-red" onclick="closeModal()">BATAL</button></div>
+        </form>
+      `);
+    }
+
+    async function submitGabungMatkul(e) {
+      e.preventDefault();
+      const kode = document.getElementById("joinKodeMk").value.trim().toUpperCase();
+      const kls = appState.db.Kelas.find(k => String(k.kode).toUpperCase() === kode);
+      if (!kls) { showToast("Kode mata kuliah tidak ditemukan."); return; }
+      if (appState.db.Enrollment.some(x => x.kelas_id === kls.id && x.mhs_id === appState.user.id)) { showToast("Anda sudah bergabung pada mata kuliah ini."); return; }
+      const res = await apiCall({ action: "saveRecord", sheet: "Enrollment", record: { kelas_id: kls.id, mhs_id: appState.user.id, mhs_nim: appState.user.nidn_nim, mhs_nama: appState.user.nama, status: "Aktif", joined_at: new Date().toLocaleDateString("id-ID") } });
+      if (res.status === "success") { closeModal(); showToast(`Berhasil bergabung ke ${kls.nama_mk}!`); await syncDatabase(); }
+    }
+
+    async function enterMhsClass(kelasId) {
+      const enr = appState.db.Enrollment.find(e => e.kelas_id === kelasId && e.mhs_id === appState.user.id);
+      if (enr && enr.status === "Diblokir") { showToast("Akses Anda pada mata kuliah ini sedang DIBLOKIR oleh Dosen Pengampu."); return; }
+      appState.selectedKelasId = kelasId;
+      const topiks = appState.db.Topik.filter(t => t.kelas_id === kelasId && t.status_arsip !== "Ya").sort((a, b) => Number(a.urutan) - Number(b.urutan));
+      appState.selectedTopikId = topiks[0] ? topiks[0].id : null;
+      appState.activeMenu = "ruang_mhs";
+      if (appState.selectedTopikId) recordAksesTopik(kelasId, appState.selectedTopikId);
+      renderCurrentView();
+    }
+
+    async function selectMhsTopik(kelasId, topikId) { appState.selectedTopikId = topikId; recordAksesTopik(kelasId, topikId); renderCurrentView(); }
+
+    async function recordAksesTopik(kelasId, topikId) {
+      if (appState.db.AksesTopik.some(a => a.topik_id === topikId && a.mhs_id === appState.user.id)) return;
+      const rec = { kelas_id: kelasId, topik_id: topikId, mhs_id: appState.user.id, waktu_akses: new Date().toLocaleString("id-ID") };
+      appState.db.AksesTopik.push(rec);
+      await apiCall({ action: "saveRecord", sheet: "AksesTopik", record: rec });
+    }
+
+    function renderMahasiswaClassroom(c) {
+      const kls = appState.db.Kelas.find(k => k.id === appState.selectedKelasId);
+      if (!kls) { navigateTo("matkul_mhs"); return; }
+      const topiks = appState.db.Topik.filter(t => t.kelas_id === kls.id && t.status_arsip !== "Ya").sort((a, b) => Number(a.urutan) - Number(b.urutan));
+      const activeTopik = topiks.find(t => t.id === appState.selectedTopikId) || topiks[0];
+      if (!activeTopik) { c.innerHTML = `<div style="margin-top:-32px;"><div class="panel-card"><h3>${esc(kls.nama_mk)}</h3><p style="color:var(--slate-500);margin-top:8px;">Dosen belum menambahkan topik pertemuan.</p></div></div>`; return; }
+
+      const materis = appState.db.Materi.filter(m => m.topik_id === activeTopik.id);
+      const allTugasKelas = appState.db.Tugas.filter(tg => tg.kelas_id === kls.id);
+      const myPres = appState.db.Presensi.find(p => p.topik_id === activeTopik.id && p.mhs_id === appState.user.id);
+      const diskusiTopik = appState.db.Diskusi.filter(d => d.topik_id === activeTopik.id && !d.materi_id);
+
+      c.innerHTML = `
+        <div style="margin-top:-32px;">
+          <div class="session-split">
+            <div class="session-left">
+              <div style="background:var(--blue-900);color:#fff;padding:16px;text-align:center;border-bottom:3px solid var(--red-600);">
+                <div style="font-weight:800;font-size:14px;">${esc(kls.nama_mk)}</div>
+                <div style="font-size:11.5px;color:var(--blue-100);margin-top:4px;">${esc(kls.dosen_nama)} &bull; ${esc(kls.jenis_perkuliahan || "Online")}</div>
+                <div style="margin-top:10px;"><button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;font-size:11px;" onclick="navigateTo('matkul_mhs')">&larr; Daftar Matkul</button></div>
+              </div>
+              <div>
+                ${topiks.map(t => {
+                  const accessed = appState.db.AksesTopik.some(a => a.topik_id === t.id && a.mhs_id === appState.user.id);
+                  return `<div class="session-item ${t.id === activeTopik.id ? 'active' : ''}" onclick="selectMhsTopik('${kls.id}', '${t.id}')"><span>${accessed ? '&#9989;' : '&#128193;'} ${esc(t.judul)}</span><span>&rarr;</span></div>`;
+                }).join("")}
+              </div>
+            </div>
+            <div>
+              <div class="panel-card"><h2 style="font-size:18px;font-weight:800;color:var(--blue-900);">${esc(activeTopik.judul)}</h2><div style="font-size:13.5px;color:var(--slate-700);margin-top:8px;">${activeTopik.deskripsi || ""}</div></div>
+              <div class="panel-card" style="border-left:4px solid var(--emerald-600);">
+                <h3 style="font-size:15px;font-weight:800;margin-bottom:6px;">Presensi</h3>
+                ${myPres ? `<p style="font-size:13px;color:var(--emerald-600);font-weight:700;">&#10003; Anda sudah tercatat di presensi ini dengan status <strong>${esc(myPres.status).toUpperCase()}</strong> (${esc(myPres.waktu_absen)})</p>` : (activeTopik.presensi_aktif === "Ya" ? `<p style="font-size:13px;color:var(--slate-600);margin-bottom:10px;">Presensi mandiri aktif pada <strong>${esc(activeTopik.presensi_mulai)}</strong> sampai <strong>${esc(activeTopik.presensi_selesai)}</strong></p><button type="button" class="btn btn-emerald btn-sm" onclick="submitAbsenMandiriMhs('${kls.id}', '${activeTopik.id}')">BUKA &amp; ISI PRESENSI HADIR</button>` : `<p style="font-size:13px;color:var(--slate-500);">Presensi mandiri belum dibuka oleh Dosen.</p>`)}
+              </div>
+              ${materis.map(mat => {
+                const embedUrl = getYoutubeEmbedUrl(mat.youtube_url);
+                return `
+                  <div class="panel-card">
+                    <h3 style="font-size:16px;font-weight:800;color:var(--slate-900);margin-bottom:8px;">${esc(mat.judul)}</h3>
+                    ${embedUrl ? `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-bottom:12px;"><iframe src="${esc(embedUrl)}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe></div>` : ""}
+                    ${mat.file_url ? `<div style="background:var(--slate-100);border:1px solid var(--slate-200);padding:10px 14px;border-radius:8px;margin-bottom:10px;">&#128206; <a href="${esc(mat.file_url)}" target="_blank" style="font-weight:700;color:var(--blue-700);">${esc(mat.file_name || "Unduh File Materi")}</a></div>` : ""}
+                    <div style="font-size:13.5px;color:var(--slate-700);margin-bottom:10px;">${mat.deskripsi || ""}</div>
+                    <div style="background:#334155;color:#fff;padding:7px 12px;border-radius:6px;font-size:12px;margin-bottom:10px;">Dibuat oleh : <strong>${esc(mat.pembuat_nama || kls.dosen_nama)}</strong></div>
+                    <button type="button" class="btn btn-primary btn-sm btn-pill" onclick="openDiskusiModal('${kls.id}', '${activeTopik.id}', '${mat.id}')">BUKA KOLOM DISKUSI</button>
+                  </div>
+                `;
+              }).join("")}
+              ${allTugasKelas.length > 0 ? `
+                <div class="panel-card">
+                  <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Penugasan</h3>
+                  ${allTugasKelas.map(tg => `<div style="border:1px solid var(--slate-200);border-radius:8px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong>${esc(tg.judul)}</strong><div style="font-size:11.5px;color:var(--red-600);">Batas: ${esc(tg.tgl_deadline)} ${esc(tg.jam_deadline)}</div></div><button type="button" class="btn btn-emerald btn-sm btn-pill" onclick="openUploadTugasModal('${tg.id}')">DETAIL &rarr;</button></div>`).join("")}
+                </div>
+              ` : ""}
+              <div class="panel-card">
+                <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Diskusi Pertemuan / Topik</h3>
+                <form onsubmit="submitDiskusi(event, '${kls.id}', '${activeTopik.id}', '')" style="margin-bottom:12px;"><textarea id="diskInput_${activeTopik.id}" class="form-control resizable-vertical" rows="2" placeholder="Masukkan tanggapan atau pertanyaan Anda di sini..." required></textarea><button type="submit" class="btn btn-primary btn-sm" style="margin-top:6px;">KIRIM</button></form>
+                ${diskusiTopik.map(d => `<div style="background:var(--slate-100);border-left:3px solid ${d.user_role === 'Dosen' ? 'var(--red-600)' : 'var(--blue-700)'};padding:8px 12px;border-radius:6px;margin-bottom:8px;font-size:13px;"><strong>${esc(d.user_nama)}</strong> <span class="badge ${d.user_role === 'Dosen' ? 'badge-red' : 'badge-blue'}">${esc(d.user_role)}</span> <small style="color:var(--slate-500);margin-left:6px;">${esc(d.created_at)}</small><div style="margin-top:4px;">${esc(d.pesan)}</div></div>`).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function submitAbsenMandiriMhs(kelasId, topikId) {
+      const rec = { kelas_id: kelasId, topik_id: topikId, mhs_id: appState.user.id, status: "Hadir", waktu_absen: new Date().toLocaleString("id-ID"), metode: "Mandiri" };
+      const res = await apiCall({ action: "saveRecord", sheet: "Presensi", record: rec });
+      if (res.status === "success") { showToast("Presensi mandiri berhasil dicatat dengan status HADIR!"); await syncDatabase(); }
+    }
+
+    function openUploadTugasModal(tugasId) {
+      const tg = appState.db.Tugas.find(t => t.id === tugasId);
+      const sub = appState.db.PengumpulanTugas.find(s => s.tugas_id === tugasId && s.mhs_id === appState.user.id);
+      const now = new Date();
+      const deadlineDt = new Date(`${tg.tgl_deadline}T${tg.jam_deadline || "23:59"}:00`);
+      const isLate = !isNaN(deadlineDt.getTime()) && now > deadlineDt;
+      const locked = isLate && tg.izinkan_terlambat !== "Ya";
+
+      openModal(`Upload Tugas: ${tg.judul}`, `
+        <div style="background:var(--slate-100);padding:12px;border-radius:8px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div><div style="font-size:13px;">${tg.deskripsi || ""}</div>${tg.file_url ? `<a href="${esc(tg.file_url)}" target="_blank" class="badge badge-blue" style="margin-top:6px;">&#128206; Unduh Lampiran Soal</a>` : ""}<div style="font-size:12px;color:var(--red-600);margin-top:6px;">Batas Waktu Pengumpulan : <strong>${esc(tg.tgl_deadline)} ${esc(tg.jam_deadline)}</strong></div></div>
+          <div style="background:#fff;padding:10px 16px;border-radius:8px;border:1px solid var(--slate-200);text-align:center;"><small>Nilai :</small><br><strong style="font-size:18px;color:var(--emerald-600);">${sub && sub.nilai !== "" ? esc(sub.nilai) : "-"}</strong></div>
+        </div>
+        ${locked ? `<div style="background:var(--red-50);color:var(--red-700);padding:12px;border-radius:8px;font-weight:700;">Batas waktu pengumpulan tugas telah berakhir.</div>` : `
+          <form onsubmit="submitUploadTugasMhs(event, '${tg.id}', '${tg.kelas_id}', ${isLate})">
+            ${isLate ? `<div class="badge badge-red" style="margin-bottom:8px;">Pengumpulan melewati batas waktu akan tercatat sebagai TERLAMBAT.</div>` : ""}
+            <div class="form-group"><label class="form-label">Pilih File Tugas (Opsional)</label><input type="file" id="mhsUploadFile" class="form-control" /></div>
+            <div class="form-group"><label class="form-label">Deskripsi Jawaban (Bisa diisi langsung tanpa upload file)</label>${renderRichEditor("mhsUploadDesc", sub ? sub.jawaban_teks : "")}</div>
+            <div class="form-group"><label style="font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;"><input type="checkbox" required /> Saya yakin hendak menyerahkan tugas ini</label></div>
+            <button type="submit" id="btnSubmitTugasMhs" class="btn btn-primary btn-block">UPLOAD</button>
+          </form>
+        `}
+      `);
+    }
+
+    async function submitUploadTugasMhs(e, tugasId, kelasId, isLate) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitTugasMhs");
+      btn.disabled = true; btn.textContent = "Mengunggah Tugas...";
+      const existing = appState.db.PengumpulanTugas.find(s => s.tugas_id === tugasId && s.mhs_id === appState.user.id) || {};
+      let fileUrl = existing.file_url || "", fileName = existing.file_name || "";
+      const fInput = document.getElementById("mhsUploadFile");
+      if (fInput && fInput.files && fInput.files[0]) { const up = await uploadBrowserFile(fInput.files[0]); if (up) { fileUrl = up.file_url; fileName = up.file_name; } }
+      const rec = {
+        id: existing.id || "", tugas_id: tugasId, kelas_id: kelasId, mhs_id: appState.user.id,
+        mhs_nim: appState.user.nidn_nim, mhs_nama: appState.user.nama,
+        jawaban_teks: document.getElementById("mhsUploadDesc").innerHTML,
+        file_url: fileUrl, file_name: fileName, waktu_kumpul: new Date().toLocaleString("id-ID"),
+        status_kumpul: isLate ? "TERLAMBAT" : "TEPAT WAKTU", nilai: existing.nilai || "", catatan_dosen: existing.catatan_dosen || ""
+      };
+      const res = await apiCall({ action: "saveRecord", sheet: "PengumpulanTugas", record: rec });
+      btn.disabled = false; btn.textContent = "UPLOAD";
+      if (res.status === "success") { closeModal(); showToast("Tugas berhasil diserahkan!"); await syncDatabase(); }
+    }
+
+    function openGabungUjianModal() {
+      openModal("Gabung Kelas Ujian Online", `
+        <form onsubmit="startCbtExamByCode(event)">
+          <div class="form-group"><label class="form-label">Masukkan Kode Kelas Ujian dari Dosen *</label><input type="text" id="joinKodeUjian" class="form-control" placeholder="Contoh: CK1115XM" style="text-transform:uppercase;font-weight:800;letter-spacing:1px;" required /></div>
+          <button type="submit" class="btn btn-primary btn-block">MASUK &amp; MULAI UJIAN</button>
+        </form>
+      `);
+    }
+
+    function startCbtExamByCode(e) {
+      e.preventDefault();
+      const kode = document.getElementById("joinKodeUjian").value.trim().toUpperCase();
+      const uj = appState.db.KelasUjian.find(u => String(u.kode_ujian).toUpperCase() === kode);
+      if (!uj) { showToast("Kode kelas ujian tidak ditemukan."); return; }
+      if (uj.status_ujian !== "Mulai") { showToast("Sesi ujian masih tertutup. Tunggu dosen menekan MULAI WAKTU PENGERJAAN."); return; }
+      if (appState.db.HasilUjian.some(h => h.ujian_id === uj.id && h.mhs_id === appState.user.id)) { showToast("Anda sudah menyelesaikan ujian ini."); return; }
+      const pkt = appState.db.PaketSoal.find(p => p.id === uj.paket_id) || {};
+      let soals = appState.db.Soal.filter(s => s.paket_id === uj.paket_id);
+      if (uj.jml_pg_tampil && Number(uj.jml_pg_tampil) > 0) { soals = [...soals.filter(s => s.jenis === "PG").slice(0, Number(uj.jml_pg_tampil)), ...soals.filter(s => s.jenis === "ESSAI")]; }
+
+      let sisaDetik = (Number(pkt.waktu_menit) || 60) * 60;
+      openModal(`Ujian CBT: ${uj.nama_kelas}`, `
+        <div style="background:var(--red-50);border:1px solid var(--red-100);padding:8px 12px;border-radius:8px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;"><strong>Sisa Waktu Pengerjaan:</strong><span id="cbtTimerDisplay" style="font-weight:800;color:var(--red-600);font-size:16px;">--:--</span></div>
+        <form id="cbtExamForm" onsubmit="submitCbtExam(event, '${uj.id}', '${uj.paket_id}')">
+          ${soals.map((s, idx) => `
+            <div style="border:1px solid var(--slate-200);border-radius:8px;padding:12px;margin-bottom:10px;">
+              <strong>${idx + 1}.</strong> <span>${s.pertanyaan}</span>
+              ${s.jenis === "PG" ? `<div style="margin-top:8px;display:flex;flex-direction:column;gap:5px;">${["A", "B", "C", "D", "E"].map(opt => { const txt = s["opsi_" + opt.toLowerCase()]; return txt ? `<label style="font-size:13px;"><input type="radio" name="ans_${s.id}" value="${opt}" /> ${opt}. ${esc(txt)}</label>` : ""; }).join("")}</div>` : `<textarea name="ans_${s.id}" class="form-control resizable-vertical" rows="3" style="margin-top:8px;" placeholder="Tuliskan jawaban essai Anda..."></textarea>`}
+            </div>
+          `).join("")}
+          <button type="submit" class="btn btn-emerald btn-block">SELESAI &amp; KIRIM JAWABAN</button>
+        </form>
+      `);
+
+      if (appState.cbtExamTimer) clearInterval(appState.cbtExamTimer);
+      appState.cbtExamTimer = setInterval(() => {
+        sisaDetik--;
+        const disp = document.getElementById("cbtTimerDisplay");
+        if (disp) { disp.textContent = `${String(Math.floor(sisaDetik / 60)).padStart(2, "0")}:${String(sisaDetik % 60).padStart(2, "0")}`; }
+        if (sisaDetik <= 0) { clearInterval(appState.cbtExamTimer); const form = document.getElementById("cbtExamForm"); if (form) form.dispatchEvent(new Event("submit")); }
+      }, 1000);
+    }
+
+    async function submitCbtExam(e, ujianId, paketId) {
+      e.preventDefault();
+      if (appState.cbtExamTimer) clearInterval(appState.cbtExamTimer);
+      const uj = appState.db.KelasUjian.find(u => u.id === ujianId);
+      const pkt = appState.db.PaketSoal.find(p => p.id === paketId) || {};
+      const soals = appState.db.Soal.filter(s => s.paket_id === paketId);
+      const pgSoals = soals.filter(s => s.jenis === "PG");
+      let benarPg = 0; const ansMap = {};
+      soals.forEach(s => {
+        if (s.jenis === "PG") { const sel = document.querySelector(`input[name="ans_${s.id}"]:checked`); const val = sel ? sel.value : ""; ansMap[s.id] = val; if (val && val === s.kunci) benarPg++; }
+        else { const ta = document.querySelector(`textarea[name="ans_${s.id}"]`); ansMap[s.id] = ta ? ta.value : ""; }
+      });
+      const skorPg = pgSoals.length > 0 ? Math.round((benarPg / pgSoals.length) * 100) : 0;
+      const nilaiAkhir = Math.round(skorPg * (Number(pkt.bobot_pg || 100) / 100));
+      const rec = { ujian_id: ujianId, mhs_id: appState.user.id, mhs_nim: appState.user.nidn_nim, mhs_nama: appState.user.nama, jawaban_json: JSON.stringify(ansMap), skor_pg: skorPg, skor_esai: 0, nilai_akhir: nilaiAkhir, waktu_selesai: new Date().toLocaleString("id-ID") };
+      const res = await apiCall({ action: "saveRecord", sheet: "HasilUjian", record: rec });
+      if (res.status === "success") { closeModal(); showToast(uj.tampilkan_hasil === "Ya" ? `Ujian selesai! Nilai Anda: ${nilaiAkhir}` : "Jawaban ujian berhasil dikirim!"); await syncDatabase(); }
+    }
+
+    function openDiskusiModal(kelasId, topikId, materiId) {
+      const mat = appState.db.Materi.find(m => m.id === materiId) || {};
+      const list = appState.db.Diskusi.filter(d => d.materi_id === materiId);
+      openModal(`Diskusi Materi: ${mat.judul || ""}`, `
+        <form onsubmit="submitDiskusiModal(event, '${kelasId}', '${topikId}', '${materiId}')" style="margin-bottom:14px;"><textarea id="diskModalInput" class="form-control resizable-vertical" rows="2" placeholder="Tulis pertanyaan atau tanggapan pada materi ini..." required></textarea><button type="submit" class="btn btn-primary btn-sm" style="margin-top:6px;">KIRIM TANGGAPAN</button></form>
+        <div>${list.length === 0 ? `<p style="font-size:13px;color:var(--slate-500);">Belum ada diskusi pada materi ini.</p>` : list.map(d => `<div style="background:var(--slate-100);border-left:3px solid ${d.user_role === 'Dosen' ? 'var(--red-600)' : 'var(--blue-700)'};padding:8px 12px;border-radius:6px;margin-bottom:8px;font-size:13px;"><strong>${esc(d.user_nama)}</strong> <span class="badge ${d.user_role === 'Dosen' ? 'badge-red' : 'badge-blue'}">${esc(d.user_role)}</span> <small style="color:var(--slate-500);margin-left:6px;">${esc(d.created_at)}</small><div style="margin-top:4px;">${esc(d.pesan)}</div></div>`).join("")}</div>
+      `);
+    }
+
+    async function submitDiskusiModal(e, kelasId, topikId, materiId) { e.preventDefault(); const pesan = document.getElementById("diskModalInput").value.trim(); await sendDiskusiAndNotif(kelasId, topikId, materiId, pesan); openDiskusiModal(kelasId, topikId, materiId); }
+    async function submitDiskusi(e, kelasId, topikId, materiId) { e.preventDefault(); const inp = document.getElementById("diskInput_" + topikId); const pesan = inp.value.trim(); inp.value = ""; await sendDiskusiAndNotif(kelasId, topikId, materiId, pesan); }
+
+    async function sendDiskusiAndNotif(kelasId, topikId, materiId, pesan) {
+      if (!pesan) return;
+      const rec = { kelas_id: kelasId, topik_id: topikId, materi_id: materiId || "", user_id: appState.user.id, user_nama: appState.user.nama, user_role: appState.user.role, pesan: pesan, parent_id: "", created_at: new Date().toLocaleString("id-ID") };
+      const res = await apiCall({ action: "saveRecord", sheet: "Diskusi", record: rec });
+      if (res.status === "success") {
+        const kls = appState.db.Kelas.find(k => k.id === kelasId) || {};
+        const topik = appState.db.Topik.find(t => t.id === topikId) || {};
+        const mat = materiId ? appState.db.Materi.find(m => m.id === materiId) : null;
+        const labelObj = mat ? `materi "${mat.judul}"` : `topik "${topik.judul}"`;
+        if (appState.user.role === "Mahasiswa" && kls.dosen_id) {
+          await apiCall({ action: "saveRecord", sheet: "Notifikasi", record: { target_user_id: kls.dosen_id, pesan: `Terdapat komentar dari ${appState.user.nama} pada ${labelObj}`, kelas_id: kelasId, topik_id: topikId, materi_id: materiId || "", dibaca: "Tidak", created_at: new Date().toLocaleString("id-ID") } });
+        } else if (appState.user.role === "Dosen") {
+          const mhsIds = appState.db.Enrollment.filter(e => e.kelas_id === kelasId && e.status !== "Diblokir").map(e => e.mhs_id);
+          const notifs = mhsIds.map(mid => ({ target_user_id: mid, pesan: `Dosen ${appState.user.nama} menanggapi diskusi pada ${labelObj}`, kelas_id: kelasId, topik_id: topikId, materi_id: materiId || "", dibaca: "Tidak", created_at: new Date().toLocaleString("id-ID") }));
+          if (notifs.length) await apiCall({ action: "bulkSaveRecords", sheet: "Notifikasi", records: notifs });
+        }
+        showToast("Komentar diskusi terkirim.");
+        await syncDatabase(true);
+      }
+    }
+
+    function updateNotifBadge() {
+      if (!appState.user) return;
+      document.getElementById("notifBadgeCount").textContent = appState.db.Notifikasi.filter(n => n.target_user_id === appState.user.id && n.dibaca !== "Ya").length;
+    }
+    function openNotificationsModal() { navigateTo("pemberitahuan"); }
+
+    async function renderNotifikasiView(c) {
+      const myNotifs = appState.db.Notifikasi.filter(n => n.target_user_id === appState.user.id).slice().reverse();
+      await apiCall({ action: "markNotifRead", user_id: appState.user.id });
+      appState.db.Notifikasi.forEach(n => { if (n.target_user_id === appState.user.id) n.dibaca = "Ya"; });
+      updateNotifBadge();
+      c.innerHTML = `<div style="margin-top:-32px;"><div class="panel-card"><div class="section-header"><h2 class="section-title">Pemberitahuan</h2></div><div class="table-wrap"><table><thead><tr><th>No.</th><th>Pemberitahuan</th><th>Waktu</th><th>Aksi</th></tr></thead><tbody>${myNotifs.length === 0 ? `<tr><td colspan="4">Belum ada pemberitahuan baru.</td></tr>` : myNotifs.map((n, idx) => `<tr><td>${idx + 1}</td><td><a href="javascript:void(0)" style="color:var(--blue-700);font-weight:700;" onclick="jumpNotif('${n.kelas_id}', '${n.topik_id}', '${n.materi_id}')">${esc(n.pesan)}</a></td><td>${esc(n.created_at)}</td><td><button type="button" class="btn btn-primary btn-sm" onclick="jumpNotif('${n.kelas_id}', '${n.topik_id}', '${n.materi_id}')">Lihat</button></td></tr>`).join("")}</tbody></table></div></div></div>`;
+    }
+
+    function jumpNotif(kelasId, topikId, materiId) {
+      if (!kelasId) return;
+      if (appState.user.role === "Dosen") { appState.selectedKelasId = kelasId; appState.dosenRoomTab = "matkul"; appState.activeMenu = "ruang_dosen"; renderCurrentView(); if (materiId) openDiskusiModal(kelasId, topikId, materiId); }
+      else { appState.selectedKelasId = kelasId; appState.selectedTopikId = topikId; appState.activeMenu = "ruang_mhs"; renderCurrentView(); if (materiId) openDiskusiModal(kelasId, topikId, materiId); }
+    }
+
+    function renderProfilView(c) {
+      const u = appState.user;
+      c.innerHTML = `<div style="margin-top:-32px;"><div class="panel-card"><div class="section-header"><h2 class="section-title">Profil &amp; Identitas Diri</h2></div><div class="grid-2" style="margin-bottom:18px;"><div><small>Nama Lengkap</small><br><strong>${esc(u.nama)}</strong></div><div><small>NIDN / NIM</small><br><strong>${esc(u.nidn_nim || "-")}</strong></div><div><small>Username</small><br><strong>${esc(u.username)}</strong></div><div><small>Program Studi / Role</small><br><strong>${esc(u.prodi || "-")} (${esc(u.role)})</strong></div></div><hr style="border:none;border-top:1px solid var(--slate-200);margin:16px 0;" /><h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">&#128274; Ubah Password</h3><form onsubmit="submitSelfChangePassword(event)" style="max-width:420px;"><div class="form-group"><label class="form-label">Password Baru *</label><input type="password" id="selfNewPw" class="form-control" minlength="6" required /></div><button type="submit" class="btn btn-primary">SIMPAN PASSWORD BARU</button></form></div></div>`;
+    }
+
+    async function submitSelfChangePassword(e) {
+      e.preventDefault();
+      const newPw = document.getElementById("selfNewPw").value.trim();
+      const res = await apiCall({ action: "saveRecord", sheet: "Users", record: Object.assign({}, appState.user, { password: newPw }) });
+      if (res.status === "success") { document.getElementById("selfNewPw").value = ""; showToast("Password Anda berhasil diperbarui."); }
+    }
+
+    function renderRichEditor(id, initialHtml = "") {
+      return `<div id="wrap_${id}" class="editor-box"><div class="editor-toolbar"><div><button type="button" onclick="execEditorCmd('bold')"><b>B</b></button><button type="button" onclick="execEditorCmd('italic')"><i>I</i></button><button type="button" onclick="execEditorCmd('underline')"><u>U</u></button><button type="button" onclick="execEditorCmd('insertUnorderedList')">&bull; List</button><button type="button" onclick="execEditorCmd('insertOrderedList')">1. List</button></div><button type="button" onclick="toggleEditorFullscreen('wrap_${id}')" style="background:var(--blue-50);color:var(--blue-800);">&#x26F6; Full Screen</button></div><div id="${id}" class="editor-area" contenteditable="true">${initialHtml}</div></div>`;
+    }
+    function execEditorCmd(cmd) { document.execCommand(cmd, false, null); }
+    function toggleEditorFullscreen(wrapId) { const el = document.getElementById(wrapId); if (el) el.classList.toggle("fullscreen"); }
+
+    function uploadBrowserFile(file) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = async function(e) {
+          const res = await apiCall({ action: "uploadFile", base64Data: e.target.result, fileName: file.name, mimeType: file.type });
+          if (res.status === "success") resolve(res); else { showToast(res.message || "Gagal mengunggah file."); resolve(null); }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getYoutubeEmbedUrl(url) {
+      if (!url) return "";
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : "";
+    }
+
+    function confirmDeleteRecord(sheet, id) {
+      openModal("Konfirmasi Hapus Data", `<p style="font-size:13.5px;margin-bottom:16px;">Apakah Anda yakin ingin menghapus data ini secara permanen?</p><div style="display:flex;gap:10px;justify-content:flex-end;"><button type="button" class="btn btn-outline" onclick="closeModal()">Batal</button><button type="button" class="btn btn-red" onclick="executeDeleteRecord('${sheet}', '${id}')">Ya, Hapus</button></div>`);
+    }
+    async function executeDeleteRecord(sheet, id) { const res = await apiCall({ action: "deleteRecord", sheet, id }); closeModal(); showToast(res.message || "Data dihapus."); if (res.status === "success") await syncDatabase(); }
+    function copyText(txt) { const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); showToast(`Kode '${txt}' berhasil disalin!`); }
+    function openModal(title, html) { document.getElementById("modalTitle").textContent = title; document.getElementById("modalBody").innerHTML = html; document.getElementById("appModal").classList.add("open"); }
+    function closeModal() { document.getElementById("appModal").classList.remove("open"); }
+    function showToast(msg) { const c = document.getElementById("toastContainer"); const el = document.createElement("div"); el.className = "toast"; el.textContent = msg; c.appendChild(el); setTimeout(() => el.remove(), 4500); }
+    function esc(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      applyPreviewMode();
+      if (CAMPUS_LOGO_URL) document.getElementById("loginLogoWrap").innerHTML = `<img src="${esc(CAMPUS_LOGO_URL)}" alt="Logo" />`;
+      restoreSessionOnReload();
+    });
+  </script>
+</body>
+</html>
